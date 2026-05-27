@@ -101,6 +101,19 @@ OUT_PREDICTIONS = OUT_DIR / "tag_predictions.csv"
 OUT_MODELS = OUT_DIR / "tag_models.pkl"
 OUT_REGULARIZATION = OUT_DIR / "tag_regularization_results.json"  # written by F script
 OUT_YEAR_CORR = OUT_DIR / "tag_year_correction_data.pkl"
+OUT_FEAT_IMP = OUT_DIR / "tag_feature_importances.csv"
+
+BOLDED_TAGS = {
+    "tag_closing_date_extended",
+    "tag_project_restructured",
+    "tag_targets_revised",
+    "tag_funds_cancelled_or_unutilized",
+    "tag_over_budget_success",
+    "tag_funds_reallocated",
+    "tag_targets_met_or_exceeded_success",
+    "tag_improved_financial_performance",
+    "tag_high_disbursement",
+}
 
 # ---- Split config (same as GLM) ----
 from leakage_risk import EXCLUDE_TEST_LEAKAGE_RISK, TEST_LEAKAGE_RISK_IDS
@@ -1574,11 +1587,20 @@ def main() -> None:
             "for tag selection (no val-run JSON required)."
         ),
     )
+    parser.add_argument(
+        "--importances",
+        action="store_true",
+        help=(
+            "After training, compute and save feature importances CSV "
+            "(one_sd_shift, RF+ET averaged) for the 7 bolded tags. "
+            "Saved alongside other outputs as tag_feature_importances[suffix].csv."
+        ),
+    )
     args = parser.parse_args()
 
     global RF_N_ESTIMATORS, ADD_RATINGS
     global RF_PARAMS_BASE, RF_PARAMS_RICH, RF_PARAMS_SHALLOW, ET_PARAMS_OVERRIDE
-    global OUT_RESULTS, OUT_PREDICTIONS, OUT_MODELS, OUT_YEAR_CORR
+    global OUT_RESULTS, OUT_PREDICTIONS, OUT_MODELS, OUT_YEAR_CORR, OUT_FEAT_IMP
     global USE_PER_TAG_STRATEGY, TAG_RF_PARAMS_OVERRIDES
 
     if args.add_ratings is not None:
@@ -1608,6 +1630,7 @@ def main() -> None:
         OUT_PREDICTIONS = OUT_DIR / f"tag_predictions{s}.csv"
         OUT_MODELS = OUT_DIR / f"tag_models{s}.pkl"
         OUT_YEAR_CORR = OUT_DIR / f"tag_year_correction_data{s}.pkl"
+        OUT_FEAT_IMP = OUT_DIR / f"tag_feature_importances{s}.csv"
         print(
             f"[main] --param_suffix={args.param_suffix}: RF={RF_PARAMS_BASE}  ET={ET_PARAMS_OVERRIDE}"
         )
@@ -1621,6 +1644,7 @@ def main() -> None:
         OUT_PREDICTIONS = OUT_DIR / f"tag_predictions{s_nl}.csv"
         OUT_MODELS = OUT_DIR / f"tag_models{s_nl}.pkl"
         OUT_YEAR_CORR = OUT_DIR / f"tag_year_correction_data{s_nl}.pkl"
+        OUT_FEAT_IMP = OUT_DIR / f"tag_feature_importances{s_nl}.csv"
         print("[nolimits] USE_PER_TAG_STRATEGY=False, TAG_RF_PARAMS_OVERRIDES cleared.")
         print("[nolimits] All tags use 45 non-noisy features, leaf=5, no depth limits.")
         print(f"[nolimits] Output paths suffixed with '{s_nl}'")
@@ -1654,6 +1678,7 @@ def main() -> None:
         OUT_PREDICTIONS = OUT_DIR / f"tag_predictions{s_test}.csv"
         OUT_MODELS = OUT_DIR / f"tag_models{s_test}.pkl"
         OUT_YEAR_CORR = OUT_DIR / f"tag_year_correction_data{s_test}.pkl"
+        OUT_FEAT_IMP = OUT_DIR / f"tag_feature_importances{s_test}.csv"
         print("WARNING: TEST SET Run! Training on train+val, evaluating on test set.")
         print(f"[use_test] Output paths suffixed with '{s_test}'")
 
@@ -2582,6 +2607,71 @@ def main() -> None:
             f,
         )
     print(f"Models saved to: {OUT_MODELS}")
+
+    if args.importances:
+        print("\nComputing feature importances for bolded tags (--importances)...")
+        imp_rows = []
+        for col in BOLDED_TAGS:
+            entry = trained_models.get(col)
+            if entry is None or "rf" not in entry or "extra" not in entry:
+                print(f"  SKIP {col}: no rf+ET model available")
+                continue
+
+            tag_feature_cols = entry.get("feature_cols", feature_cols)
+            rf_clf  = entry["rf"]
+            et_clf  = entry["extra"]
+
+            Xtr = data.loc[train_idx, tag_feature_cols].astype(float)
+            med = Xtr.median(numeric_only=True)
+            Xtr_imp = Xtr.fillna(med)
+            sd = Xtr_imp.std(numeric_only=True).replace(0.0, np.nan)
+            x0 = med.reindex(tag_feature_cols).to_frame().T.fillna(med)
+
+            pred0_rf = float(rf_clf.predict_proba(x0)[0, 1])
+            pred0_et = float(et_clf.predict_proba(x0)[0, 1])
+            pred0 = (pred0_rf + pred0_et) / 2.0
+
+            missingness = {
+                fc: float(data.loc[val_idx, fc].isna().mean() * 100)
+                for fc in tag_feature_cols
+                if fc in data.columns
+            }
+
+            for feat in tag_feature_cols:
+                s = float(sd.get(feat, float("nan")))
+                if not np.isfinite(s):
+                    continue
+                x_plus  = x0.copy(); x_plus[feat]  = float(x0[feat].iloc[0]) + s
+                x_minus = x0.copy(); x_minus[feat] = float(x0[feat].iloc[0]) - s
+
+                delta_rf = (float(rf_clf.predict_proba(x_plus)[0, 1])
+                            - float(rf_clf.predict_proba(x_minus)[0, 1])) / 2.0
+                delta_et = (float(et_clf.predict_proba(x_plus)[0, 1])
+                            - float(et_clf.predict_proba(x_minus)[0, 1])) / 2.0
+                delta = (delta_rf + delta_et) / 2.0
+
+                imp_rows.append({
+                    "tag":              col,
+                    "feature":          feat,
+                    "sd_train":         s,
+                    "pred0":            pred0,
+                    "delta_pred_1sd":   delta,
+                    "importance":       abs(delta),
+                    "missingness_pct":  missingness.get(feat, float("nan")),
+                })
+
+            print(f"  done: {col}")
+
+        if imp_rows:
+            imp_df = (
+                pd.DataFrame(imp_rows)
+                .sort_values(["tag", "importance"], ascending=[True, False])
+                .reset_index(drop=True)
+            )
+            imp_df.to_csv(OUT_FEAT_IMP, index=False)
+            print(f"Feature importances saved to: {OUT_FEAT_IMP}")
+        else:
+            print("  No importances computed (no bolded tags had rf+ET models).")
 
 
 if __name__ == "__main__":
