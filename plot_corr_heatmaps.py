@@ -19,7 +19,8 @@ Also writes pie_env_category.png once (env_category set, non-permute).
 Add a new column family by appending a VariableSet entry to VARIABLE_SETS.
 
 CLI:
-  --var-set {env_category,grades,all}   which set(s) to process (default all)
+  --var-set {env_category,grades,tailoring,region,misc,all}
+                                         which set(s) to process (default all)
   --permute                              within-activity null-check shuffle
                                          (set decides which columns to shuffle)
   --seed N                               RNG seed
@@ -132,6 +133,51 @@ ENV_CATEGORY_LEAK_EXACT = {
     "sector_clusters_missing",
 }
 
+TAILORING_COLS = ["sector_distance", "country_distance"]
+REGION_COLS = [
+    "region_AFE",
+    "region_AFW",
+    "region_EAP",
+    "region_ECA",
+    "region_LAC",
+    "region_MENA",
+    "region_SAS",
+]
+MISC_COLS = [
+    "finance_is_loan",
+    "activity_scope",
+    "planned_duration",
+    "log_planned_expenditure",
+]
+
+TAILORING_DISPLAY: dict[str, str] = {
+    "sector_distance": "Sector distance",
+    "country_distance": "Country distance",
+}
+REGION_DISPLAY: dict[str, str] = {
+    "region_AFE": "Eastern/Southern Africa (AFE)",
+    "region_AFW": "Western/Central Africa (AFW)",
+    "region_EAP": "East Asia/Pacific (EAP)",
+    "region_ECA": "Europe/Central Asia (ECA)",
+    "region_LAC": "Latin America/Caribbean (LAC)",
+    "region_MENA": "Middle East/North Africa (MENA)",
+    "region_SAS": "South Asia (SAS)",
+}
+MISC_DISPLAY: dict[str, str] = {
+    "finance_is_loan": "Loan (vs grant)",
+    "activity_scope": "Activity scope",
+    "planned_duration": "Planned duration",
+    "log_planned_expenditure": "Log planned expenditure",
+}
+
+LOG_EXPENDITURE_EXTRA_DROP = {
+    "planned_expenditure",
+    "expenditure_per_year_log",
+    "planned_expenditure_missing",
+    "planned_duration_missing",
+    "finance",
+}
+
 
 # ---------------------------------------------------------------------------
 # Variable-set registry
@@ -146,8 +192,8 @@ class VariableSet:
     label             : human-readable label for plot titles
     build_X           : (data, multi_df) -> DataFrame[activity_id, col_names]
     display_col       : (col_name) -> str  display label for heatmap column
-    excluded_controls : (data, feat_cols) -> set[str] feat_cols to drop from
-                        partial-correlation controls
+    excluded_controls : (data, feat_cols, x_col) -> set[str] feat_cols to drop
+                        from partial-correlation controls for X column x_col
     permute           : (data, keep_tags, seed) -> permuted data for null check
     permute_axis_label: short token for plot title in --permute mode
     partial_drop_note : short description of what is dropped from controls
@@ -157,7 +203,7 @@ class VariableSet:
     label: str
     build_X: Callable[[pd.DataFrame, pd.DataFrame], pd.DataFrame]
     display_col: Callable[[str], str]
-    excluded_controls: Callable[[pd.DataFrame, list[str]], set[str]]
+    excluded_controls: Callable[[pd.DataFrame, list[str], str], set[str]]
     permute: Callable[[pd.DataFrame, list[str], int], pd.DataFrame]
     permute_axis_label: str
     partial_drop_note: str
@@ -183,7 +229,9 @@ def _display_titlecase(col: str) -> str:
     return col.replace("_", " ").title()
 
 
-def _excluded_env_category(data: pd.DataFrame, feat_cols: list[str]) -> set[str]:
+def _excluded_env_category(
+    data: pd.DataFrame, feat_cols: list[str], x_col: str
+) -> set[str]:
     return {
         c
         for c in feat_cols
@@ -192,8 +240,70 @@ def _excluded_env_category(data: pd.DataFrame, feat_cols: list[str]) -> set[str]
     }
 
 
-def _excluded_grades(data: pd.DataFrame, feat_cols: list[str]) -> set[str]:
+def _excluded_grades(
+    data: pd.DataFrame, feat_cols: list[str], x_col: str
+) -> set[str]:
     return set(GRADE_COLS) & set(feat_cols)
+
+
+def _build_X_tailoring(data: pd.DataFrame, multi_df: pd.DataFrame) -> pd.DataFrame:
+    cols = [c for c in TAILORING_COLS if c in data.columns]
+    missing = [c for c in TAILORING_COLS if c not in data.columns]
+    if missing:
+        print(f"  WARNING: {len(missing)} tailoring cols not in data: {missing}")
+    return data[cols].apply(pd.to_numeric, errors="coerce")
+
+
+def _build_X_region(data: pd.DataFrame, multi_df: pd.DataFrame) -> pd.DataFrame:
+    cols = [c for c in REGION_COLS if c in data.columns]
+    missing = [c for c in REGION_COLS if c not in data.columns]
+    if missing:
+        print(f"  WARNING: {len(missing)} region cols not in data: {missing}")
+    return data[cols].apply(pd.to_numeric, errors="coerce")
+
+
+def _build_X_misc(data: pd.DataFrame, multi_df: pd.DataFrame) -> pd.DataFrame:
+    cols = [c for c in MISC_COLS if c in data.columns]
+    missing = [c for c in MISC_COLS if c not in data.columns]
+    if missing:
+        print(f"  WARNING: {len(missing)} misc cols not in data: {missing}")
+    return data[cols].apply(pd.to_numeric, errors="coerce")
+
+
+def _display_tailoring(col: str) -> str:
+    return TAILORING_DISPLAY.get(col, col)
+
+
+def _display_region(col: str) -> str:
+    return REGION_DISPLAY.get(col, col)
+
+
+def _display_misc(col: str) -> str:
+    return MISC_DISPLAY.get(col, col)
+
+
+def _excluded_tailoring(
+    data: pd.DataFrame, feat_cols: list[str], x_col: str
+) -> set[str]:
+    return set(TAILORING_COLS) & set(feat_cols)
+
+
+def _excluded_region(
+    data: pd.DataFrame, feat_cols: list[str], x_col: str
+) -> set[str]:
+    return set(REGION_COLS) & set(feat_cols)
+
+
+def _excluded_misc(
+    data: pd.DataFrame, feat_cols: list[str], x_col: str
+) -> set[str]:
+    feat_set = set(feat_cols)
+    excluded: set[str] = set()
+    if x_col in feat_set:
+        excluded.add(x_col)
+    if x_col == "log_planned_expenditure":
+        excluded |= LOG_EXPENDITURE_EXTRA_DROP & feat_set
+    return excluded
 
 
 def _permute_env_category(
@@ -206,6 +316,27 @@ def _permute_grades(
     data: pd.DataFrame, keep_tags: list[str], seed: int
 ) -> pd.DataFrame:
     cols = [c for c in GRADE_COLS if c in data.columns]
+    return permute_columns_within_activity(data, cols, seed=seed)
+
+
+def _permute_tailoring(
+    data: pd.DataFrame, keep_tags: list[str], seed: int
+) -> pd.DataFrame:
+    cols = [c for c in TAILORING_COLS if c in data.columns]
+    return permute_columns_within_activity(data, cols, seed=seed)
+
+
+def _permute_region(
+    data: pd.DataFrame, keep_tags: list[str], seed: int
+) -> pd.DataFrame:
+    cols = [c for c in REGION_COLS if c in data.columns]
+    return permute_columns_within_activity(data, cols, seed=seed)
+
+
+def _permute_misc(
+    data: pd.DataFrame, keep_tags: list[str], seed: int
+) -> pd.DataFrame:
+    cols = [c for c in MISC_COLS if c in data.columns]
     return permute_columns_within_activity(data, cols, seed=seed)
 
 
@@ -229,6 +360,40 @@ VARIABLE_SETS: dict[str, VariableSet] = {
         permute=_permute_grades,
         permute_axis_label="GRADES",
         partial_drop_note="drops the 7 grade columns themselves",
+    ),
+    "tailoring": VariableSet(
+        name="tailoring",
+        label="contextual tailoring",
+        build_X=_build_X_tailoring,
+        display_col=_display_tailoring,
+        excluded_controls=_excluded_tailoring,
+        permute=_permute_tailoring,
+        permute_axis_label="TAILORING",
+        partial_drop_note="drops sector_distance, country_distance",
+    ),
+    "region": VariableSet(
+        name="region",
+        label="World Bank region",
+        build_X=_build_X_region,
+        display_col=_display_region,
+        excluded_controls=_excluded_region,
+        permute=_permute_region,
+        permute_axis_label="REGION",
+        partial_drop_note="drops the 7 region dummies themselves",
+    ),
+    "misc": VariableSet(
+        name="misc",
+        label="misc activity attributes",
+        build_X=_build_X_misc,
+        display_col=_display_misc,
+        excluded_controls=_excluded_misc,
+        permute=_permute_misc,
+        permute_axis_label="MISC",
+        partial_drop_note=(
+            "per-column: drops the column itself; log_planned_expenditure also "
+            "drops planned_expenditure, expenditure_per_year_log, "
+            "planned_expenditure_missing, planned_duration_missing, finance grade"
+        ),
     ),
 }
 
@@ -467,27 +632,54 @@ def process_variable_set(
 
     # --- Partial correlation ---
     feat_cols_all = G.get_feature_cols(data)
-    excluded = vs.excluded_controls(data, feat_cols_all)
-    controls = [c for c in feat_cols_all if c not in excluded and c in data.columns]
-    dropped = sorted(set(feat_cols_all) - set(controls))
-    print(f"  control features ({len(controls)})")
-    print(f"  dropped from controls ({len(dropped)}): {dropped}")
 
-    Z_full = data[controls].apply(pd.to_numeric, errors="coerce").to_numpy(dtype=float)
+    controls_per_col: dict[str, list[str]] = {}
+    for c in X.columns:
+        excluded = vs.excluded_controls(data, feat_cols_all, c)
+        controls_per_col[c] = [
+            col
+            for col in feat_cols_all
+            if col not in excluded and col in data.columns
+        ]
+
+    unique_drop_sets = {
+        frozenset(set(feat_cols_all) - set(controls_per_col[c])) for c in X.columns
+    }
+    if len(unique_drop_sets) == 1:
+        sample_c = next(iter(X.columns))
+        controls = controls_per_col[sample_c]
+        dropped = sorted(set(feat_cols_all) - set(controls))
+        print(f"  control features ({len(controls)} + start_year)")
+        print(f"  dropped from controls ({len(dropped)}): {dropped}")
+    else:
+        print("  per-column control exclusions:")
+        for c in X.columns:
+            controls = controls_per_col[c]
+            dropped = sorted(set(feat_cols_all) - set(controls))
+            print(
+                f"    [{c}] controls={len(controls)} + start_year; "
+                f"dropped ({len(dropped)}): {dropped}"
+            )
+
+    Z_per_col: dict[str, np.ndarray] = {}
+    for c, controls in controls_per_col.items():
+        Z_df = data[controls].apply(pd.to_numeric, errors="coerce")
+        Z_df["start_year"] = data["start_date"].dt.year.astype(float)
+        Z_per_col[c] = Z_df.to_numpy(dtype=float)
 
     M_par = pd.DataFrame(index=row_labels, columns=X.columns, dtype=float)
     for tag in row_labels:
         y = Y[tag].to_numpy(dtype=float)
         for c in X.columns:
             x = X[c].to_numpy(dtype=float)
-            M_par.loc[tag, c] = partial_corr(y, x, Z_full)
+            M_par.loc[tag, c] = partial_corr(y, x, Z_per_col[c])
 
     out_par_png = REPO_ROOT / (_stem("corr_partial", vs.name, permute) + ".png")
     out_par_csv = REPO_ROOT / (_stem("corr_partial", vs.name, permute) + ".csv")
     plot_heatmap(
         apply_direction_flip_and_rename(M_par, vs.display_col),
         f"Partial correlation: tags / rating vs {vs.label}\n"
-        f"(controls = {len(controls)} features; {vs.partial_drop_note})\n"
+        f"(controls = {len(controls)} features + start_year; {vs.partial_drop_note})\n"
         "BAD-outcome rows sign-flipped; blue = good outcome, red = bad"
         f"{title_extra}",
         out_par_png,

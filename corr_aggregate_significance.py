@@ -30,7 +30,8 @@ Writes:
   aggregate_significance_<set>[_permuted].csv
 
 CLI mirrors plot_corr_heatmaps.py:
-  --var-set {env_category,grades,all}   which set(s) (default all)
+  --var-set {env_category,grades,tailoring,region,misc,all}
+                                         which set(s) (default all)
   --permute                              load the permuted CSVs and rebuild R
                                          with the same set-specific shuffle
   --seed N                               RNG seed
