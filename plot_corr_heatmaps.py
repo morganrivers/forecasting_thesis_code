@@ -1,0 +1,565 @@
+#!/usr/bin/env python3
+"""
+plot_corr_heatmaps.py
+
+Correlation heatmaps of 14 outcome tags + overall rating (rows) against one
+or more registered VariableSet column families (cols). For each VariableSet
+produces:
+
+  corr_raw_<set>[_permuted].png/.csv
+      Raw Pearson correlation. BAD-outcome rows are sign-flipped so positive
+      always means "good outcome".
+
+  corr_partial_<set>[_permuted].png/.csv
+      Partial correlation controlling for non-leaking features (the set
+      decides which features to drop from the control set).
+
+Also writes pie_env_category.png once (env_category set, non-permute).
+
+Add a new column family by appending a VariableSet entry to VARIABLE_SETS.
+
+CLI:
+  --var-set {env_category,grades,all}   which set(s) to process (default all)
+  --permute                              within-activity null-check shuffle
+                                         (set decides which columns to shuffle)
+  --seed N                               RNG seed
+"""
+
+from __future__ import annotations
+
+import argparse
+import sys
+from collections import Counter
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Callable
+
+import matplotlib
+
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+
+REPO_ROOT = Path(__file__).resolve().parent
+SRC_DIR = REPO_ROOT / "src"
+UTILS_DIR = SRC_DIR / "utils"
+PIPELINE_DIR = SRC_DIR / "pipeline"
+for p in (str(UTILS_DIR), str(PIPELINE_DIR), str(REPO_ROOT)):
+    if p not in sys.path:
+        sys.path.insert(0, p)
+
+import G_outcome_tag_train as G
+from get_codes_we_like import (
+    categorize_good_code,
+    get_activity_to_codes,
+    get_good_bad_and_target_codes,
+)
+
+
+def permute_columns_within_activity(
+    data: pd.DataFrame, cols: list[str], seed: int
+) -> pd.DataFrame:
+    """Within each activity row, randomly permute the values across `cols`.
+
+    Preserves per-activity multiset of values; breaks per-column identity.
+    Null-distribution check for per-column heatmap signal.
+    """
+    rng = np.random.default_rng(seed)
+    arr = data[cols].to_numpy(copy=True)
+    for i in range(arr.shape[0]):
+        rng.shuffle(arr[i])
+    data = data.copy()
+    data[cols] = arr
+    return data
+
+
+TAG_14 = G.HARDCODED_14_TAGS
+
+GRADE_COLS = [
+    "complexity",
+    "context",
+    "finance",
+    "implementer_performance",
+    "integratedness",
+    "risks",
+    "targets",
+]
+
+TAG_DIRECTION: dict[str, int] = {
+    "tag_closing_date_extended": -1,
+    "tag_project_restructured": -1,
+    "tag_targets_revised": -1,
+    "tag_funds_cancelled_or_unutilized": -1,
+    "tag_over_budget_success": -1,
+    "tag_funds_reallocated": -1,
+    "tag_improved_financial_performance": +1,
+    "tag_high_disbursement": +1,
+    "tag_targets_met_or_exceeded_success": +1,
+    "tag_capacity_building_delivered_success": +1,
+    "tag_gender_equitable_outcomes_success": +1,
+    "tag_high_beneficiary_satisfaction_or_reach_success": +1,
+    "tag_policy_regulatory_reforms_success_success": +1,
+    "tag_private_sector_engagement_success": +1,
+    "overall_rating": +1,
+}
+
+GOOD_LABEL_COLOR = "#00008B"  # dark blue
+BAD_LABEL_COLOR = "#8B0000"   # dark red
+
+DISPLAY_NAMES: dict[str, str] = {
+    "tag_closing_date_extended": "NOT Closing date extended",
+    "tag_project_restructured": "NOT Project restructured",
+    "tag_targets_revised": "NOT Targets revised",
+    "tag_funds_cancelled_or_unutilized": "NOT Funds cancelled",
+    "tag_over_budget_success": "NOT Over budget",
+    "tag_funds_reallocated": "NOT Funds reallocated",
+    "tag_improved_financial_performance": "Improved financial perf.",
+    "tag_high_disbursement": "High disbursement",
+    "tag_targets_met_or_exceeded_success": "Targets met or exceeded",
+    "tag_capacity_building_delivered_success": "Capacity building delivered",
+    "tag_gender_equitable_outcomes_success": "Gender equitable outcomes",
+    "tag_high_beneficiary_satisfaction_or_reach_success": "High beneficiary reach",
+    "tag_policy_regulatory_reforms_success_success": "Policy/regulatory reforms",
+    "tag_private_sector_engagement_success": "Private sector engagement",
+    "overall_rating": "Overall rating",
+}
+
+ENV_CATEGORY_LEAK_PREFIXES = ("sector_cluster_", "umap3_")
+ENV_CATEGORY_LEAK_EXACT = {
+    "country_distance",
+    "umap_missing",
+    "sector_clusters_missing",
+}
+
+
+# ---------------------------------------------------------------------------
+# Variable-set registry
+# ---------------------------------------------------------------------------
+
+
+@dataclass
+class VariableSet:
+    """One column family for the row=tags+rating heatmaps.
+
+    name              : filename suffix (e.g. "env_category", "grades")
+    label             : human-readable label for plot titles
+    build_X           : (data, multi_df) -> DataFrame[activity_id, col_names]
+    display_col       : (col_name) -> str  display label for heatmap column
+    excluded_controls : (data, feat_cols) -> set[str] feat_cols to drop from
+                        partial-correlation controls
+    permute           : (data, keep_tags, seed) -> permuted data for null check
+    permute_axis_label: short token for plot title in --permute mode
+    partial_drop_note : short description of what is dropped from controls
+    """
+
+    name: str
+    label: str
+    build_X: Callable[[pd.DataFrame, pd.DataFrame], pd.DataFrame]
+    display_col: Callable[[str], str]
+    excluded_controls: Callable[[pd.DataFrame, list[str]], set[str]]
+    permute: Callable[[pd.DataFrame, list[str], int], pd.DataFrame]
+    permute_axis_label: str
+    partial_drop_note: str
+
+
+def _build_X_env_category(data: pd.DataFrame, multi_df: pd.DataFrame) -> pd.DataFrame:
+    return multi_df.reindex(data.index).fillna(0).astype(int)
+
+
+def _build_X_grades(data: pd.DataFrame, multi_df: pd.DataFrame) -> pd.DataFrame:
+    cols = [c for c in GRADE_COLS if c in data.columns]
+    missing = [c for c in GRADE_COLS if c not in data.columns]
+    if missing:
+        print(f"  WARNING: {len(missing)} grade cols not in data: {missing}")
+    return data[cols].apply(pd.to_numeric, errors="coerce")
+
+
+def _display_identity(col: str) -> str:
+    return col
+
+
+def _display_titlecase(col: str) -> str:
+    return col.replace("_", " ").title()
+
+
+def _excluded_env_category(data: pd.DataFrame, feat_cols: list[str]) -> set[str]:
+    return {
+        c
+        for c in feat_cols
+        if c in ENV_CATEGORY_LEAK_EXACT
+        or any(c.startswith(p) for p in ENV_CATEGORY_LEAK_PREFIXES)
+    }
+
+
+def _excluded_grades(data: pd.DataFrame, feat_cols: list[str]) -> set[str]:
+    return set(GRADE_COLS) & set(feat_cols)
+
+
+def _permute_env_category(
+    data: pd.DataFrame, keep_tags: list[str], seed: int
+) -> pd.DataFrame:
+    return permute_columns_within_activity(data, keep_tags, seed=seed)
+
+
+def _permute_grades(
+    data: pd.DataFrame, keep_tags: list[str], seed: int
+) -> pd.DataFrame:
+    cols = [c for c in GRADE_COLS if c in data.columns]
+    return permute_columns_within_activity(data, cols, seed=seed)
+
+
+VARIABLE_SETS: dict[str, VariableSet] = {
+    "env_category": VariableSet(
+        name="env_category",
+        label="environmental category",
+        build_X=_build_X_env_category,
+        display_col=_display_identity,
+        excluded_controls=_excluded_env_category,
+        permute=_permute_env_category,
+        permute_axis_label="TAGS",
+        partial_drop_note="drops sector_cluster_*, umap3_*, country_distance, *_missing",
+    ),
+    "grades": VariableSet(
+        name="grades",
+        label="LLM grade",
+        build_X=_build_X_grades,
+        display_col=_display_titlecase,
+        excluded_controls=_excluded_grades,
+        permute=_permute_grades,
+        permute_axis_label="GRADES",
+        partial_drop_note="drops the 7 grade columns themselves",
+    ),
+}
+
+
+# ---------------------------------------------------------------------------
+# env_category-specific activity categorization (also feeds the pie chart)
+# ---------------------------------------------------------------------------
+
+
+def categorize_activities(
+    activity_ids,
+    activity_to_codes: dict[str, set[str]],
+    good_codes: set[str],
+) -> tuple[pd.DataFrame, dict[str, str]]:
+    aid_to_cats: dict[str, Counter] = {}
+    global_counter: Counter = Counter()
+    for aid in activity_ids:
+        codes = activity_to_codes.get(str(aid), set()) & good_codes
+        if not codes:
+            continue
+        cnt = Counter()
+        for code in codes:
+            cat = categorize_good_code(code)
+            cnt[cat] += 1
+        aid_to_cats[str(aid)] = cnt
+        global_counter.update(cnt)
+
+    cats_sorted = [c for c, _ in global_counter.most_common()]
+    cat_rank = {c: i for i, c in enumerate(cats_sorted)}
+
+    rows = []
+    single_map: dict[str, str] = {}
+    for aid, cnt in aid_to_cats.items():
+        row = {"activity_id": aid}
+        for c in cats_sorted:
+            row[c] = 1 if cnt[c] > 0 else 0
+        rows.append(row)
+        best = max(cnt.items(), key=lambda kv: (kv[1], -cat_rank[kv[0]]))
+        single_map[aid] = best[0]
+
+    multi_df = pd.DataFrame(rows).set_index("activity_id")
+    if not multi_df.empty:
+        multi_df = multi_df[cats_sorted]
+    return multi_df, single_map
+
+
+def plot_pie(single_map: dict[str, str], out_path: Path) -> None:
+    counts = Counter(single_map.values())
+    cats_sorted = [c for c, _ in counts.most_common()]
+    sizes = [counts[c] for c in cats_sorted]
+    cmap = plt.get_cmap("tab20")
+    colors = [cmap(i % cmap.N) for i in range(len(cats_sorted))]
+
+    fig, ax = plt.subplots(figsize=(7, 7))
+    ax.pie(
+        sizes,
+        labels=cats_sorted,
+        colors=colors,
+        autopct="%1.1f%%",
+        startangle=90,
+        textprops={"fontsize": 10},
+    )
+    ax.set_title(
+        f"Distribution of Activity Topic Categories\n"
+        f"(N={sum(sizes)} activities with at least one GOOD DAC5 code)",
+        fontsize=13,
+    )
+    fig.tight_layout()
+    fig.savefig(out_path, dpi=300)
+    plt.close(fig)
+    print(f"saved {out_path}")
+
+
+# ---------------------------------------------------------------------------
+# Correlation helpers
+# ---------------------------------------------------------------------------
+
+
+def pearson_corr_with_nans(y: np.ndarray, x: np.ndarray) -> float:
+    mask = np.isfinite(y) & np.isfinite(x)
+    if mask.sum() < 3:
+        return np.nan
+    yv = y[mask]
+    xv = x[mask]
+    if yv.std() == 0 or xv.std() == 0:
+        return np.nan
+    return float(np.corrcoef(yv, xv)[0, 1])
+
+
+def partial_corr(y: np.ndarray, x: np.ndarray, Z: np.ndarray) -> float:
+    """Partial correlation between y and x given Z.
+
+    Pearson correlation of OLS residuals of y~Z and x~Z. NaNs in y or x
+    drop rows; Z is median-imputed, constant added.
+    """
+    mask = np.isfinite(y) & np.isfinite(x)
+    if mask.sum() < (Z.shape[1] + 5):
+        return np.nan
+    yv = y[mask].astype(float)
+    xv = x[mask].astype(float)
+    Zv = Z[mask, :].astype(float)
+    medians = np.nanmedian(Zv, axis=0)
+    inds = np.where(np.isnan(Zv))
+    Zv[inds] = np.take(medians, inds[1])
+    Zc = np.hstack([np.ones((Zv.shape[0], 1)), Zv])
+
+    def _resid(t):
+        beta, *_ = np.linalg.lstsq(Zc, t, rcond=None)
+        return t - Zc @ beta
+
+    ry = _resid(yv)
+    rx = _resid(xv)
+    if ry.std() == 0 or rx.std() == 0:
+        return np.nan
+    return float(np.corrcoef(ry, rx)[0, 1])
+
+
+# ---------------------------------------------------------------------------
+# Plotting + flipping
+# ---------------------------------------------------------------------------
+
+
+def plot_heatmap(
+    M: pd.DataFrame,
+    title: str,
+    out_path: Path,
+    vmin: float = -0.4,
+    vmax: float = 0.4,
+    colorbar_label: str = "signed correlation (blue = good outcome, red = bad)",
+) -> None:
+    fig, ax = plt.subplots(figsize=(max(7, 0.9 * M.shape[1] + 4), 0.42 * M.shape[0] + 2))
+    im = ax.imshow(M.values, aspect="auto", cmap="RdBu", vmin=vmin, vmax=vmax)
+    ax.set_xticks(range(M.shape[1]))
+    ax.set_xticklabels(M.columns, rotation=30, ha="right")
+    ax.set_yticks(range(M.shape[0]))
+    ax.set_yticklabels(M.index)
+    for tick, lbl in zip(ax.get_yticklabels(), M.index):
+        is_bad = isinstance(lbl, str) and lbl.startswith("NOT ")
+        tick.set_color(BAD_LABEL_COLOR if is_bad else GOOD_LABEL_COLOR)
+    for i in range(M.shape[0]):
+        for j in range(M.shape[1]):
+            v = M.values[i, j]
+            if np.isnan(v):
+                txt = "n/a"
+                color = "black"
+            else:
+                txt = f"{v:+.2f}"
+                color = "white" if abs(v) > 0.22 else "black"
+            ax.text(j, i, txt, ha="center", va="center", fontsize=8, color=color)
+    cbar = fig.colorbar(im, ax=ax, shrink=0.8)
+    cbar.set_label(colorbar_label)
+    ax.set_title(title)
+    fig.tight_layout()
+    fig.savefig(out_path, dpi=300)
+    plt.close(fig)
+    print(f"saved {out_path}")
+
+
+def apply_direction_flip_and_rename(
+    M: pd.DataFrame, display_col: Callable[[str], str]
+) -> pd.DataFrame:
+    """Multiply BAD rows by -1, rename rows via DISPLAY_NAMES, rename cols via display_col."""
+    M2 = M.copy()
+    new_index = []
+    for row in M2.index:
+        d = TAG_DIRECTION.get(row)
+        if d is None:
+            raise KeyError(f"No TAG_DIRECTION entry for row {row!r}")
+        if d < 0:
+            M2.loc[row] = -M2.loc[row]
+        name = DISPLAY_NAMES.get(row)
+        if name is None:
+            raise KeyError(f"No DISPLAY_NAMES entry for row {row!r}")
+        new_index.append(name)
+    M2.index = new_index
+    M2.columns = [display_col(c) for c in M2.columns]
+    return M2
+
+
+# ---------------------------------------------------------------------------
+# Per-set processing
+# ---------------------------------------------------------------------------
+
+
+def _stem(base: str, set_name: str, permute: bool) -> str:
+    parts = [base, set_name]
+    if permute:
+        parts.append("permuted")
+    return "_".join(parts)
+
+
+def process_variable_set(
+    vs: VariableSet,
+    base_data: pd.DataFrame,
+    multi_df: pd.DataFrame,
+    keep_tags: list[str],
+    permute: bool,
+    seed: int,
+) -> None:
+    print(f"\n=== Variable set: {vs.label} (suffix={vs.name}) ===")
+
+    data = vs.permute(base_data, keep_tags, seed) if permute else base_data
+
+    row_labels = keep_tags + ["overall_rating"]
+    Y = pd.DataFrame(index=data.index)
+    for t in keep_tags:
+        Y[t] = data[t].astype(float)
+    Y["overall_rating"] = data["rating"].astype(float)
+
+    X = vs.build_X(data, multi_df)
+    print(f"  Y shape: {Y.shape}, X shape: {X.shape}")
+
+    title_extra = (
+        f" [{vs.permute_axis_label} PERMUTED within activity -- null check]"
+        if permute
+        else ""
+    )
+
+    # --- Raw correlation ---
+    M_raw = pd.DataFrame(index=row_labels, columns=X.columns, dtype=float)
+    for tag in row_labels:
+        y = Y[tag].to_numpy(dtype=float)
+        for c in X.columns:
+            x = X[c].to_numpy(dtype=float)
+            M_raw.loc[tag, c] = pearson_corr_with_nans(y, x)
+
+    out_raw_png = REPO_ROOT / (_stem("corr_raw", vs.name, permute) + ".png")
+    out_raw_csv = REPO_ROOT / (_stem("corr_raw", vs.name, permute) + ".csv")
+    plot_heatmap(
+        apply_direction_flip_and_rename(M_raw, vs.display_col),
+        f"Raw correlation: tags / rating vs {vs.label}\n"
+        "(BAD-outcome rows sign-flipped; blue = good outcome, red = bad)"
+        f"{title_extra}",
+        out_raw_png,
+    )
+
+    # --- Partial correlation ---
+    feat_cols_all = G.get_feature_cols(data)
+    excluded = vs.excluded_controls(data, feat_cols_all)
+    controls = [c for c in feat_cols_all if c not in excluded and c in data.columns]
+    dropped = sorted(set(feat_cols_all) - set(controls))
+    print(f"  control features ({len(controls)})")
+    print(f"  dropped from controls ({len(dropped)}): {dropped}")
+
+    Z_full = data[controls].apply(pd.to_numeric, errors="coerce").to_numpy(dtype=float)
+
+    M_par = pd.DataFrame(index=row_labels, columns=X.columns, dtype=float)
+    for tag in row_labels:
+        y = Y[tag].to_numpy(dtype=float)
+        for c in X.columns:
+            x = X[c].to_numpy(dtype=float)
+            M_par.loc[tag, c] = partial_corr(y, x, Z_full)
+
+    out_par_png = REPO_ROOT / (_stem("corr_partial", vs.name, permute) + ".png")
+    out_par_csv = REPO_ROOT / (_stem("corr_partial", vs.name, permute) + ".csv")
+    plot_heatmap(
+        apply_direction_flip_and_rename(M_par, vs.display_col),
+        f"Partial correlation: tags / rating vs {vs.label}\n"
+        f"(controls = {len(controls)} features; {vs.partial_drop_note})\n"
+        "BAD-outcome rows sign-flipped; blue = good outcome, red = bad"
+        f"{title_extra}",
+        out_par_png,
+    )
+
+    M_raw.to_csv(out_raw_csv)
+    M_par.to_csv(out_par_csv)
+    print(f"  saved {out_raw_csv.name} and {out_par_csv.name}")
+
+
+# ---------------------------------------------------------------------------
+# Main
+# ---------------------------------------------------------------------------
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument(
+        "--permute",
+        action="store_true",
+        help=(
+            "Within each activity, randomly permute values across the variable "
+            "set's column family (tags for env_category set; grades for grades "
+            "set). Output filenames get '_permuted' suffix. Used as a null "
+            "check that the per-column signal is real."
+        ),
+    )
+    parser.add_argument("--seed", type=int, default=42, help="Random seed for --permute.")
+    parser.add_argument(
+        "--var-set",
+        choices=list(VARIABLE_SETS.keys()) + ["all"],
+        default="all",
+        help="Which variable set(s) to process (default: all).",
+    )
+    args = parser.parse_args()
+
+    sets_to_run = (
+        list(VARIABLE_SETS.keys()) if args.var_set == "all" else [args.var_set]
+    )
+
+    print("Building feature matrix via G_outcome_tag_train.build_feature_matrix() ...")
+    base_data = G.build_feature_matrix()
+    print(f"  feature matrix shape: {base_data.shape}")
+
+    print("Loading applied tags ...")
+    tag_df, _ = G.load_applied_tags(G.APPLIED_TAGS)
+    keep_tags = [t for t in TAG_14 if t in tag_df.columns]
+    missing_tags = [t for t in TAG_14 if t not in tag_df.columns]
+    if missing_tags:
+        print(f"  WARNING: {len(missing_tags)} tags not in applied_tags: {missing_tags}")
+    base_data = base_data.join(tag_df[keep_tags], how="left")
+
+    print("Computing environmental categories per activity ...")
+    activity_to_codes = get_activity_to_codes()
+    good_codes, _bad, _target = get_good_bad_and_target_codes()
+    activity_ids = [str(aid) for aid in base_data.index]
+    multi_df, single_map = categorize_activities(
+        activity_ids, activity_to_codes, good_codes
+    )
+    multi_df = multi_df.reindex(activity_ids).fillna(0).astype(int)
+    multi_df.index.name = "activity_id"
+    print(f"  activities with at least one GOOD code: {len(single_map)} / {len(base_data)}")
+    for c in multi_df.columns:
+        print(f"    {c}: {int(multi_df[c].sum())} activities")
+
+    if "env_category" in sets_to_run and not args.permute:
+        plot_pie(single_map, REPO_ROOT / "pie_env_category.png")
+
+    for set_key in sets_to_run:
+        vs = VARIABLE_SETS[set_key]
+        process_variable_set(vs, base_data, multi_df, keep_tags, args.permute, args.seed)
+
+
+if __name__ == "__main__":
+    main()

@@ -87,29 +87,29 @@ Plain OLS GLM -- semi-partial R^2 (drop-one, training set, target=rating_delta):
   governance_composite                             0.0000      0.0%
   risks                                            0.0000      0.0%
   expenditure_x_complexity                         0.0000      0.0%
-  sector_cluster_Institutional_capacity_building    0.0000      0.0%
   sector_cluster_Contingencies                     0.0000      0.0%
+  sector_cluster_Financing_charges                 0.0000      0.0%
+  sector_cluster_Project_Management                0.0000      0.0%
+  sector_cluster_Institutional_capacity_building    0.0000      0.0%
   sector_cluster_Monitoring_and_evaluation         0.0000      0.0%
   sector_cluster_Green_growth_initiatives          0.0000      0.0%
-  sector_cluster_Project_Management                0.0000      0.0%
-  sector_cluster_Financing_charges                 0.0000      0.0%
-  sector_cluster_increased_managed_forest_land     0.0000      0.0%
-  sector_cluster_Climate_adaptation                0.0000      0.0%
-  wgi_any_missing                                  0.0000      0.0%
-  sector_cluster_reduced_CO2_emissions             0.0000      0.0%
-  sector_cluster_increased_food_production         0.0000      0.0%
-  sector_clusters_missing                          0.0000      0.0%
-  feature_completeness_ratio                       0.0000      0.0%
-  cpia_missing                                     0.0000      0.0%
-  sector_cluster_Road_safety_improvements          0.0000      0.0%
-  sector_cluster_Other_social_services             0.0000      0.0%
-  sector_cluster_Urban_flood_protection            0.0000      0.0%
   sector_cluster_Capacity_Building_and_Technical_Assistance    0.0000      0.0%
   sector_cluster_reduced_rates_of_open_defecation    0.0000      0.0%
-  llm_features_present_ratio                       0.0000      0.0%
-  llm_features_missing_count                       0.0000      0.0%
+  sector_cluster_Urban_flood_protection            0.0000      0.0%
   governance_missing_count                         0.0000      0.0%
+  sector_clusters_missing                          0.0000      0.0%
+  sector_cluster_increased_managed_forest_land     0.0000      0.0%
   sector_cluster_more_people_with_drinking_water_services    0.0000      0.0%
+  feature_completeness_ratio                       0.0000      0.0%
+  cpia_missing                                     0.0000      0.0%
+  llm_features_present_ratio                       0.0000      0.0%
+  sector_cluster_reduced_CO2_emissions             0.0000      0.0%
+  sector_cluster_Climate_adaptation                0.0000      0.0%
+  wgi_any_missing                                 -0.0000     -0.0%
+  sector_cluster_Other_social_services            -0.0000     -0.0%
+  sector_cluster_increased_food_production        -0.0000     -0.0%
+  sector_cluster_Road_safety_improvements         -0.0000     -0.0%
+  llm_features_missing_count                      -0.0000     -0.0%
 
 Start-year trend correction fitted on n=981 train rows (Ridge alpha=50.0).
   residual ~ start_year:  slope=+0.0397/yr  intercept=-79.8731
@@ -155,11 +155,11 @@ sector_cluster_Green_growth_initiatives            0.000304   -3.038522e-04  0.0
                      gdp_percap_missing            0.000173    1.731406e-04  0.273817
              llm_features_present_ratio            0.000099    9.896780e-05  0.088168
        sector_cluster_Financing_charges            0.000028    2.825479e-05  0.038662
-           sector_cluster_Contingencies            0.000000   -1.734723e-18  0.022356
-             llm_features_missing_count            0.000000   -5.204170e-18  0.617173
-             feature_completeness_ratio            0.000000   -3.469447e-18  0.088168
-            planned_expenditure_missing            0.000000    0.000000e+00  0.166601
-               planned_duration_missing            0.000000    1.734723e-18  0.045129
+           sector_cluster_Contingencies            0.000000   -3.469447e-18  0.022356
+             llm_features_missing_count            0.000000    3.469447e-18  0.617173
+             feature_completeness_ratio            0.000000    3.469447e-18  0.088168
+            planned_expenditure_missing            0.000000   -1.734723e-18  0.166601
+               planned_duration_missing            0.000000    0.000000e+00  0.045129
 
 Running leave-one-out ablation for top 30 features...
   [1/30] Dropping targets...
@@ -265,11 +265,11 @@ Loading LLM predictions...
   Loading outputs_onlysummary_no_knn_no_rag_onlysummary_no_knn_no_rag_s3_call_1.jsonl...
 Fitted RF residual corrector on n=981 rows
   feats: ['pred_rf']
-  intercept: -0.9310906541822316
+  intercept: -0.9310906541822314
   coef[pred_rf]: +0.280356
 Fitted RF residual corrector on n=299 rows
   feats: ['pred_rf', 'mean_all_llm_preds']
-  intercept: -0.49420643751951177
+  intercept: -0.49420643751951215
   coef[pred_rf]: +0.234593
   coef[mean_all_llm_preds]: -0.040545
 [DEBUG] LLM corrector model: Ridge(alpha=5.0), fit_idx len: 299
@@ -313,7 +313,7 @@ Fitted RF residual corrector on n=299 rows
 
 Fitted RF residual corrector on n=299 rows
   feats: ['ridge_plus_rf', 'mean_all_llm_preds']
-  intercept: -0.32069497885043563
+  intercept: -0.3206949788504463
   coef[ridge_plus_rf]: +0.125371
   coef[mean_all_llm_preds]: +0.017767
 
@@ -324,7 +324,7 @@ Start-year trend correction fitted on n=981 train rows (Ridge alpha=50.0).
   residual ~ start_year:  slope=+0.0268/yr  intercept=-53.8448
 
 Start-year trend correction fitted on n=981 train rows (Ridge alpha=50.0).
-  residual ~ start_year:  slope=+0.0341/yr  intercept=-68.6420
+  residual ~ start_year:  slope=+0.0341/yr  intercept=-68.6421
 
 Start-year trend correction fitted on n=981 train rows (Ridge alpha=50.0).
   residual ~ start_year:  slope=+0.0263/yr  intercept=-52.9023
@@ -647,28 +647,28 @@ Computing semi-partial R^2 for OLS (refitting without each feature)...
   risks                                              0.0000           0.0%
   expenditure_x_complexity                           0.0000           0.0%
   sector_cluster_Contingencies                       0.0000           0.0%
-  sector_cluster_Financing_charges                   0.0000           0.0%
-  sector_cluster_Monitoring_and_evaluation           0.0000           0.0%
-  sector_cluster_more_people_with_drinking_water_services           0.0000           0.0%
-  sector_cluster_Project_Management                  0.0000           0.0%
   sector_cluster_reduced_rates_of_open_defecation           0.0000           0.0%
-  sector_cluster_Institutional_capacity_building           0.0000           0.0%
+  sector_cluster_more_people_with_drinking_water_services           0.0000           0.0%
+  sector_cluster_reduced_CO2_emissions               0.0000           0.0%
+  llm_features_missing_count                         0.0000           0.0%
+  sector_cluster_increased_food_production           0.0000           0.0%
+  sector_cluster_Monitoring_and_evaluation           0.0000           0.0%
+  cpia_missing                                       0.0000           0.0%
+  sector_clusters_missing                            0.0000           0.0%
+  sector_cluster_Capacity_Building_and_Technical_Assistance           0.0000           0.0%
+  llm_features_present_ratio                         0.0000           0.0%
+  governance_missing_count                           0.0000           0.0%
+  sector_cluster_Financing_charges                   0.0000           0.0%
+  sector_cluster_Climate_adaptation                  0.0000           0.0%
+  wgi_any_missing                                    0.0000           0.0%
   sector_cluster_Other_social_services               0.0000           0.0%
   sector_cluster_increased_managed_forest_land           0.0000           0.0%
+  sector_cluster_Institutional_capacity_building           0.0000           0.0%
+  sector_cluster_Project_Management                  0.0000           0.0%
   sector_cluster_Green_growth_initiatives            0.0000           0.0%
-  sector_cluster_Urban_flood_protection              0.0000           0.0%
-  sector_clusters_missing                           -0.0000          -0.0%
-  llm_features_present_ratio                        -0.0000          -0.0%
-  governance_missing_count                          -0.0000          -0.0%
+  feature_completeness_ratio                         0.0000           0.0%
+  sector_cluster_Urban_flood_protection             -0.0000          -0.0%
   sector_cluster_Road_safety_improvements           -0.0000          -0.0%
-  sector_cluster_reduced_CO2_emissions              -0.0000          -0.0%
-  feature_completeness_ratio                        -0.0000          -0.0%
-  sector_cluster_increased_food_production          -0.0000          -0.0%
-  wgi_any_missing                                   -0.0000          -0.0%
-  sector_cluster_Capacity_Building_and_Technical_Assistance          -0.0000          -0.0%
-  sector_cluster_Climate_adaptation                 -0.0000          -0.0%
-  llm_features_missing_count                        -0.0000          -0.0%
-  cpia_missing                                      -0.0000          -0.0%
   ---------------------------------------- ---------------- --------------
   Sum of semi-partial R^2                            0.0498
   Full model R^2                                     0.1862
@@ -801,28 +801,28 @@ Per-feature contribution (beta_std x corr(x,y)) -- Ridge:
   risks                                        0.0000         0.0016
   expenditure_x_complexity                     0.0000         0.0027
   sector_cluster_Contingencies                 0.0000         0.0015
-  sector_cluster_Financing_charges             0.0000         0.0022
-  sector_cluster_Monitoring_and_evaluation     0.0000         0.0000
-  sector_cluster_more_people_with_drinking_water_services     0.0000         0.0023
-  sector_cluster_Project_Management            0.0000         0.0005
   sector_cluster_reduced_rates_of_open_defecation     0.0000        -0.0000
-  sector_cluster_Institutional_capacity_building     0.0000         0.0004
+  sector_cluster_more_people_with_drinking_water_services     0.0000         0.0023
+  sector_cluster_reduced_CO2_emissions         0.0000        -0.0001
+  llm_features_missing_count                   0.0000         0.0003
+  sector_cluster_increased_food_production     0.0000         0.0003
+  sector_cluster_Monitoring_and_evaluation     0.0000         0.0000
+  cpia_missing                                 0.0000        -0.0000
+  sector_clusters_missing                      0.0000         0.0001
+  sector_cluster_Capacity_Building_and_Technical_Assistance     0.0000         0.0011
+  llm_features_present_ratio                   0.0000         0.0003
+  governance_missing_count                     0.0000         0.0001
+  sector_cluster_Financing_charges             0.0000         0.0022
+  sector_cluster_Climate_adaptation            0.0000         0.0005
+  wgi_any_missing                              0.0000         0.0001
   sector_cluster_Other_social_services         0.0000         0.0003
   sector_cluster_increased_managed_forest_land     0.0000         0.0008
+  sector_cluster_Institutional_capacity_building     0.0000         0.0004
+  sector_cluster_Project_Management            0.0000         0.0005
   sector_cluster_Green_growth_initiatives      0.0000         0.0013
-  sector_cluster_Urban_flood_protection        0.0000         0.0000
-  sector_clusters_missing                     -0.0000         0.0001
-  llm_features_present_ratio                  -0.0000         0.0003
-  governance_missing_count                    -0.0000         0.0001
+  feature_completeness_ratio                   0.0000         0.0003
+  sector_cluster_Urban_flood_protection       -0.0000         0.0000
   sector_cluster_Road_safety_improvements     -0.0000         0.0055
-  sector_cluster_reduced_CO2_emissions        -0.0000        -0.0001
-  feature_completeness_ratio                  -0.0000         0.0003
-  sector_cluster_increased_food_production    -0.0000         0.0003
-  wgi_any_missing                             -0.0000         0.0001
-  sector_cluster_Capacity_Building_and_Technical_Assistance    -0.0000         0.0011
-  sector_cluster_Climate_adaptation           -0.0000         0.0005
-  llm_features_missing_count                  -0.0000         0.0003
-  cpia_missing                                -0.0000        -0.0000
 
 
 ============================================================
@@ -939,12 +939,12 @@ Drop fractions: 0% 10% 20% 30% 40% 50% 60% 70% 80% 90%
   Drop  0%  ->  train n=981  (of 981)  averaging 5 random samples...
 Fitted RF residual corrector on n=299 rows
   feats: ['pred_rf', 'mean_all_llm_preds']
-  intercept: -0.5659933707631246
+  intercept: -0.5659933707631238
   coef[pred_rf]: +0.242665
   coef[mean_all_llm_preds]: -0.028756
 Fitted RF residual corrector on n=299 rows
   feats: ['ridge_plus_rf', 'mean_all_llm_preds']
-  intercept: -0.3488334152709694
+  intercept: -0.3488334152709716
   coef[ridge_plus_rf]: +0.141345
   coef[mean_all_llm_preds]: +0.008644
 
@@ -956,12 +956,12 @@ Start-year trend correction fitted on n=981 train rows (Ridge alpha=50.0).
     sample 1/5: BEST R^2=-0.0652  RMSE=0.9555
 Fitted RF residual corrector on n=299 rows
   feats: ['pred_rf', 'mean_all_llm_preds']
-  intercept: -0.5659933707631245
+  intercept: -0.5659933707631238
   coef[pred_rf]: +0.242665
   coef[mean_all_llm_preds]: -0.028756
 Fitted RF residual corrector on n=299 rows
   feats: ['ridge_plus_rf', 'mean_all_llm_preds']
-  intercept: -0.3488334152709694
+  intercept: -0.3488334152709716
   coef[ridge_plus_rf]: +0.141345
   coef[mean_all_llm_preds]: +0.008644
 
@@ -973,12 +973,12 @@ Start-year trend correction fitted on n=981 train rows (Ridge alpha=50.0).
     sample 2/5: BEST R^2=-0.0652  RMSE=0.9555
 Fitted RF residual corrector on n=299 rows
   feats: ['pred_rf', 'mean_all_llm_preds']
-  intercept: -0.5659933707631246
+  intercept: -0.565993370763124
   coef[pred_rf]: +0.242665
   coef[mean_all_llm_preds]: -0.028756
 Fitted RF residual corrector on n=299 rows
   feats: ['ridge_plus_rf', 'mean_all_llm_preds']
-  intercept: -0.34883341527096934
+  intercept: -0.3488334152709716
   coef[ridge_plus_rf]: +0.141345
   coef[mean_all_llm_preds]: +0.008644
 
@@ -990,12 +990,12 @@ Start-year trend correction fitted on n=981 train rows (Ridge alpha=50.0).
     sample 3/5: BEST R^2=-0.0652  RMSE=0.9555
 Fitted RF residual corrector on n=299 rows
   feats: ['pred_rf', 'mean_all_llm_preds']
-  intercept: -0.5659933707631246
+  intercept: -0.565993370763124
   coef[pred_rf]: +0.242665
   coef[mean_all_llm_preds]: -0.028756
 Fitted RF residual corrector on n=299 rows
   feats: ['ridge_plus_rf', 'mean_all_llm_preds']
-  intercept: -0.34883341527096934
+  intercept: -0.3488334152709716
   coef[ridge_plus_rf]: +0.141345
   coef[mean_all_llm_preds]: +0.008644
 
@@ -1007,12 +1007,12 @@ Start-year trend correction fitted on n=981 train rows (Ridge alpha=50.0).
     sample 4/5: BEST R^2=-0.0652  RMSE=0.9555
 Fitted RF residual corrector on n=299 rows
   feats: ['pred_rf', 'mean_all_llm_preds']
-  intercept: -0.5659933707631245
+  intercept: -0.565993370763124
   coef[pred_rf]: +0.242665
   coef[mean_all_llm_preds]: -0.028756
 Fitted RF residual corrector on n=299 rows
   feats: ['ridge_plus_rf', 'mean_all_llm_preds']
-  intercept: -0.3488334152709694
+  intercept: -0.3488334152709716
   coef[ridge_plus_rf]: +0.141345
   coef[mean_all_llm_preds]: +0.008644
 
@@ -1027,12 +1027,12 @@ Start-year trend correction fitted on n=981 train rows (Ridge alpha=50.0).
   Drop 10%  ->  train n=883  (of 981)  averaging 5 random samples...
 Fitted RF residual corrector on n=263 rows
   feats: ['pred_rf', 'mean_all_llm_preds']
-  intercept: -0.6832597974448862
+  intercept: -0.6832597974448867
   coef[pred_rf]: +0.231583
   coef[mean_all_llm_preds]: +0.013270
 Fitted RF residual corrector on n=263 rows
   feats: ['ridge_plus_rf', 'mean_all_llm_preds']
-  intercept: -0.46858247932115177
+  intercept: -0.46858247932114094
   coef[ridge_plus_rf]: +0.138672
   coef[mean_all_llm_preds]: +0.042082
 
@@ -1044,12 +1044,12 @@ Start-year trend correction fitted on n=883 train rows (Ridge alpha=50.0).
     sample 1/5: BEST R^2=-0.0751  RMSE=0.9600
 Fitted RF residual corrector on n=265 rows
   feats: ['pred_rf', 'mean_all_llm_preds']
-  intercept: -0.6204465315347423
+  intercept: -0.6204465315347429
   coef[pred_rf]: +0.229326
   coef[mean_all_llm_preds]: +0.001927
 Fitted RF residual corrector on n=265 rows
   feats: ['ridge_plus_rf', 'mean_all_llm_preds']
-  intercept: -0.39307902417645557
+  intercept: -0.39307902417645735
   coef[ridge_plus_rf]: +0.120800
   coef[mean_all_llm_preds]: +0.043155
 
@@ -1061,12 +1061,12 @@ Start-year trend correction fitted on n=883 train rows (Ridge alpha=50.0).
     sample 2/5: BEST R^2=-0.0710  RMSE=0.9581
 Fitted RF residual corrector on n=272 rows
   feats: ['pred_rf', 'mean_all_llm_preds']
-  intercept: -0.4601073174476522
+  intercept: -0.46010731744765176
   coef[pred_rf]: +0.237032
   coef[mean_all_llm_preds]: -0.053013
 Fitted RF residual corrector on n=272 rows
   feats: ['ridge_plus_rf', 'mean_all_llm_preds']
-  intercept: -0.2676028365751171
+  intercept: -0.26760283657511835
   coef[ridge_plus_rf]: +0.149558
   coef[mean_all_llm_preds]: -0.021784
 
@@ -1078,12 +1078,12 @@ Start-year trend correction fitted on n=883 train rows (Ridge alpha=50.0).
     sample 3/5: BEST R^2=-0.0709  RMSE=0.9581
 Fitted RF residual corrector on n=271 rows
   feats: ['pred_rf', 'mean_all_llm_preds']
-  intercept: -0.2905181859966454
+  intercept: -0.2905181859966457
   coef[pred_rf]: +0.219814
   coef[mean_all_llm_preds]: -0.089555
 Fitted RF residual corrector on n=271 rows
   feats: ['ridge_plus_rf', 'mean_all_llm_preds']
-  intercept: -0.17191683488182913
+  intercept: -0.17191683488183115
   coef[ridge_plus_rf]: +0.149802
   coef[mean_all_llm_preds]: -0.054272
 
@@ -1095,12 +1095,12 @@ Start-year trend correction fitted on n=883 train rows (Ridge alpha=50.0).
     sample 4/5: BEST R^2=-0.0667  RMSE=0.9562
 Fitted RF residual corrector on n=271 rows
   feats: ['pred_rf', 'mean_all_llm_preds']
-  intercept: -0.35976718912439265
+  intercept: -0.35976718912439276
   coef[pred_rf]: +0.175550
   coef[mean_all_llm_preds]: -0.024745
 Fitted RF residual corrector on n=271 rows
   feats: ['ridge_plus_rf', 'mean_all_llm_preds']
-  intercept: -0.1579159062122431
+  intercept: -0.15791590621223534
   coef[ridge_plus_rf]: +0.086354
   coef[mean_all_llm_preds]: +0.005343
 
@@ -1115,12 +1115,12 @@ Start-year trend correction fitted on n=883 train rows (Ridge alpha=50.0).
   Drop 20%  ->  train n=785  (of 981)  averaging 5 random samples...
 Fitted RF residual corrector on n=245 rows
   feats: ['pred_rf', 'mean_all_llm_preds']
-  intercept: -0.5743297019435194
+  intercept: -0.574329701943519
   coef[pred_rf]: +0.215597
   coef[mean_all_llm_preds]: -0.002634
 Fitted RF residual corrector on n=245 rows
   feats: ['ridge_plus_rf', 'mean_all_llm_preds']
-  intercept: -0.3618741037800255
+  intercept: -0.3618741037800254
   coef[ridge_plus_rf]: +0.131310
   coef[mean_all_llm_preds]: +0.019360
 
@@ -1132,12 +1132,12 @@ Start-year trend correction fitted on n=785 train rows (Ridge alpha=50.0).
     sample 1/5: BEST R^2=-0.0532  RMSE=0.9501
 Fitted RF residual corrector on n=238 rows
   feats: ['pred_rf', 'mean_all_llm_preds']
-  intercept: -0.7795603689102734
+  intercept: -0.779560368910274
   coef[pred_rf]: +0.384054
   coef[mean_all_llm_preds]: -0.104455
 Fitted RF residual corrector on n=238 rows
   feats: ['ridge_plus_rf', 'mean_all_llm_preds']
-  intercept: -0.5618960220940977
+  intercept: -0.5618960220941095
   coef[ridge_plus_rf]: +0.302531
   coef[mean_all_llm_preds]: -0.088239
 
@@ -1149,12 +1149,12 @@ Start-year trend correction fitted on n=785 train rows (Ridge alpha=50.0).
     sample 2/5: BEST R^2=-0.0948  RMSE=0.9685
 Fitted RF residual corrector on n=230 rows
   feats: ['pred_rf', 'mean_all_llm_preds']
-  intercept: -0.28761668661194184
+  intercept: -0.2876166866119423
   coef[pred_rf]: +0.229689
   coef[mean_all_llm_preds]: -0.093493
 Fitted RF residual corrector on n=230 rows
   feats: ['ridge_plus_rf', 'mean_all_llm_preds']
-  intercept: -0.12509599775396987
+  intercept: -0.1250959977539732
   coef[ridge_plus_rf]: +0.149687
   coef[mean_all_llm_preds]: -0.061525
 
@@ -1166,12 +1166,12 @@ Start-year trend correction fitted on n=785 train rows (Ridge alpha=50.0).
     sample 3/5: BEST R^2=-0.0910  RMSE=0.9669
 Fitted RF residual corrector on n=239 rows
   feats: ['pred_rf', 'mean_all_llm_preds']
-  intercept: -0.45560823363155456
+  intercept: -0.455608233631554
   coef[pred_rf]: +0.208080
   coef[mean_all_llm_preds]: -0.027398
 Fitted RF residual corrector on n=239 rows
   feats: ['ridge_plus_rf', 'mean_all_llm_preds']
-  intercept: -0.359166483722289
+  intercept: -0.3591664837222808
   coef[ridge_plus_rf]: +0.147408
   coef[mean_all_llm_preds]: +0.005460
 
@@ -1183,12 +1183,12 @@ Start-year trend correction fitted on n=785 train rows (Ridge alpha=50.0).
     sample 4/5: BEST R^2=-0.0911  RMSE=0.9670
 Fitted RF residual corrector on n=227 rows
   feats: ['pred_rf', 'mean_all_llm_preds']
-  intercept: -0.6910290970809194
+  intercept: -0.6910290970809198
   coef[pred_rf]: +0.245931
   coef[mean_all_llm_preds]: +0.010402
 Fitted RF residual corrector on n=227 rows
   feats: ['ridge_plus_rf', 'mean_all_llm_preds']
-  intercept: -0.49869588308851587
+  intercept: -0.49869588308849977
   coef[ridge_plus_rf]: +0.145375
   coef[mean_all_llm_preds]: +0.055188
 
@@ -1203,12 +1203,12 @@ Start-year trend correction fitted on n=785 train rows (Ridge alpha=50.0).
   Drop 30%  ->  train n=687  (of 981)  averaging 5 random samples...
 Fitted RF residual corrector on n=206 rows
   feats: ['pred_rf', 'mean_all_llm_preds']
-  intercept: -0.5954795715979603
+  intercept: -0.5954795715979601
   coef[pred_rf]: +0.264264
   coef[mean_all_llm_preds]: -0.036583
 Fitted RF residual corrector on n=206 rows
   feats: ['ridge_plus_rf', 'mean_all_llm_preds']
-  intercept: -0.3726479916772584
+  intercept: -0.3726479916772474
   coef[ridge_plus_rf]: +0.156913
   coef[mean_all_llm_preds]: +0.002403
 
@@ -1220,12 +1220,12 @@ Start-year trend correction fitted on n=687 train rows (Ridge alpha=50.0).
     sample 1/5: BEST R^2=-0.0525  RMSE=0.9498
 Fitted RF residual corrector on n=214 rows
   feats: ['pred_rf', 'mean_all_llm_preds']
-  intercept: -0.4919354764783967
+  intercept: -0.4919354764783964
   coef[pred_rf]: +0.116613
   coef[mean_all_llm_preds]: +0.088070
 Fitted RF residual corrector on n=214 rows
   feats: ['ridge_plus_rf', 'mean_all_llm_preds']
-  intercept: -0.37765653203832567
+  intercept: -0.37765653203831623
   coef[ridge_plus_rf]: +0.068082
   coef[mean_all_llm_preds]: +0.103106
 
@@ -1237,12 +1237,12 @@ Start-year trend correction fitted on n=687 train rows (Ridge alpha=50.0).
     sample 2/5: BEST R^2=-0.0695  RMSE=0.9575
 Fitted RF residual corrector on n=212 rows
   feats: ['pred_rf', 'mean_all_llm_preds']
-  intercept: -0.4235140165173599
+  intercept: -0.4235140165173606
   coef[pred_rf]: +0.252546
   coef[mean_all_llm_preds]: -0.075195
 Fitted RF residual corrector on n=212 rows
   feats: ['ridge_plus_rf', 'mean_all_llm_preds']
-  intercept: -0.15004399788980208
+  intercept: -0.15004399788979264
   coef[ridge_plus_rf]: +0.132917
   coef[mean_all_llm_preds]: -0.036847
 
@@ -1254,12 +1254,12 @@ Start-year trend correction fitted on n=687 train rows (Ridge alpha=50.0).
     sample 3/5: BEST R^2=-0.0813  RMSE=0.9627
 Fitted RF residual corrector on n=201 rows
   feats: ['pred_rf', 'mean_all_llm_preds']
-  intercept: -0.7899151003758418
+  intercept: -0.7899151003758431
   coef[pred_rf]: +0.254236
   coef[mean_all_llm_preds]: +0.025606
 Fitted RF residual corrector on n=201 rows
   feats: ['ridge_plus_rf', 'mean_all_llm_preds']
-  intercept: -0.6152753901683524
+  intercept: -0.6152753901683407
   coef[ridge_plus_rf]: +0.179443
   coef[mean_all_llm_preds]: +0.046505
 
@@ -1271,12 +1271,12 @@ Start-year trend correction fitted on n=687 train rows (Ridge alpha=50.0).
     sample 4/5: BEST R^2=-0.0765  RMSE=0.9606
 Fitted RF residual corrector on n=210 rows
   feats: ['pred_rf', 'mean_all_llm_preds']
-  intercept: 0.10525773295254165
+  intercept: 0.10525773295254148
   coef[pred_rf]: +0.142669
   coef[mean_all_llm_preds]: -0.124685
 Fitted RF residual corrector on n=210 rows
   feats: ['ridge_plus_rf', 'mean_all_llm_preds']
-  intercept: 0.24061891593629875
+  intercept: 0.2406189159362995
   coef[ridge_plus_rf]: +0.093240
   coef[mean_all_llm_preds]: -0.115992
 
@@ -1291,12 +1291,12 @@ Start-year trend correction fitted on n=687 train rows (Ridge alpha=50.0).
   Drop 40%  ->  train n=589  (of 981)  averaging 5 random samples...
 Fitted RF residual corrector on n=190 rows
   feats: ['pred_rf', 'mean_all_llm_preds']
-  intercept: -0.27723727526255115
+  intercept: -0.2772372752625505
   coef[pred_rf]: +0.090182
   coef[mean_all_llm_preds]: +0.029888
 Fitted RF residual corrector on n=190 rows
   feats: ['ridge_plus_rf', 'mean_all_llm_preds']
-  intercept: -0.18763473860731686
+  intercept: -0.18763473860730995
   coef[ridge_plus_rf]: +0.068524
   coef[mean_all_llm_preds]: +0.024670
 
@@ -1308,12 +1308,12 @@ Start-year trend correction fitted on n=589 train rows (Ridge alpha=50.0).
     sample 1/5: BEST R^2=-0.0264  RMSE=0.9380
 Fitted RF residual corrector on n=172 rows
   feats: ['pred_rf', 'mean_all_llm_preds']
-  intercept: -0.35056030786839876
+  intercept: -0.35056030786839865
   coef[pred_rf]: +0.216770
   coef[mean_all_llm_preds]: -0.062553
 Fitted RF residual corrector on n=172 rows
   feats: ['ridge_plus_rf', 'mean_all_llm_preds']
-  intercept: -0.18047146516302892
+  intercept: -0.18047146516302295
   coef[ridge_plus_rf]: +0.124838
   coef[mean_all_llm_preds]: -0.018746
 
@@ -1325,12 +1325,12 @@ Start-year trend correction fitted on n=589 train rows (Ridge alpha=50.0).
     sample 2/5: BEST R^2=-0.0405  RMSE=0.9444
 Fitted RF residual corrector on n=179 rows
   feats: ['pred_rf', 'mean_all_llm_preds']
-  intercept: -0.01762239949156333
+  intercept: -0.017622399491563134
   coef[pred_rf]: +0.070343
   coef[mean_all_llm_preds]: -0.026303
 Fitted RF residual corrector on n=179 rows
   feats: ['ridge_plus_rf', 'mean_all_llm_preds']
-  intercept: 0.11654039004764866
+  intercept: 0.11654039004765773
   coef[ridge_plus_rf]: +0.026763
   coef[mean_all_llm_preds]: -0.021471
 
@@ -1342,12 +1342,12 @@ Start-year trend correction fitted on n=589 train rows (Ridge alpha=50.0).
     sample 3/5: BEST R^2=-0.0430  RMSE=0.9455
 Fitted RF residual corrector on n=173 rows
   feats: ['pred_rf', 'mean_all_llm_preds']
-  intercept: -0.5761529216345765
+  intercept: -0.5761529216345773
   coef[pred_rf]: +0.183728
   coef[mean_all_llm_preds]: +0.029349
 Fitted RF residual corrector on n=173 rows
   feats: ['ridge_plus_rf', 'mean_all_llm_preds']
-  intercept: -0.39161436234652713
+  intercept: -0.39161436234653024
   coef[ridge_plus_rf]: +0.123126
   coef[mean_all_llm_preds]: +0.035273
 
@@ -1364,7 +1364,7 @@ Fitted RF residual corrector on n=185 rows
   coef[mean_all_llm_preds]: +0.102360
 Fitted RF residual corrector on n=185 rows
   feats: ['ridge_plus_rf', 'mean_all_llm_preds']
-  intercept: -0.7569438907587984
+  intercept: -0.7569438907587964
   coef[ridge_plus_rf]: +0.117054
   coef[mean_all_llm_preds]: +0.145864
 
@@ -1379,12 +1379,12 @@ Start-year trend correction fitted on n=589 train rows (Ridge alpha=50.0).
   Drop 50%  ->  train n=490  (of 981)  averaging 5 random samples...
 Fitted RF residual corrector on n=152 rows
   feats: ['pred_rf', 'mean_all_llm_preds']
-  intercept: -0.5154679065129613
+  intercept: -0.5154679065129617
   coef[pred_rf]: +0.169505
   coef[mean_all_llm_preds]: +0.023922
 Fitted RF residual corrector on n=152 rows
   feats: ['ridge_plus_rf', 'mean_all_llm_preds']
-  intercept: -0.34544412172514605
+  intercept: -0.3454441217251471
   coef[ridge_plus_rf]: +0.082439
   coef[mean_all_llm_preds]: +0.063333
 
@@ -1396,12 +1396,12 @@ Start-year trend correction fitted on n=490 train rows (Ridge alpha=50.0).
     sample 1/5: BEST R^2=-0.0204  RMSE=0.9352
 Fitted RF residual corrector on n=149 rows
   feats: ['pred_rf', 'mean_all_llm_preds']
-  intercept: -0.7378665110619702
+  intercept: -0.73786651106197
   coef[pred_rf]: +0.285065
   coef[mean_all_llm_preds]: -0.027723
 Fitted RF residual corrector on n=149 rows
   feats: ['ridge_plus_rf', 'mean_all_llm_preds']
-  intercept: -0.6590671089481096
+  intercept: -0.6590671089481102
   coef[ridge_plus_rf]: +0.301815
   coef[mean_all_llm_preds]: -0.067115
 
@@ -1413,7 +1413,7 @@ Start-year trend correction fitted on n=490 train rows (Ridge alpha=50.0).
     sample 2/5: BEST R^2=-0.0629  RMSE=0.9543
 Fitted RF residual corrector on n=154 rows
   feats: ['pred_rf', 'mean_all_llm_preds']
-  intercept: -0.5829410386787348
+  intercept: -0.5829410386787353
   coef[pred_rf]: +0.172328
   coef[mean_all_llm_preds]: +0.063400
 Fitted RF residual corrector on n=154 rows
@@ -1435,7 +1435,7 @@ Fitted RF residual corrector on n=143 rows
   coef[mean_all_llm_preds]: -0.027320
 Fitted RF residual corrector on n=143 rows
   feats: ['ridge_plus_rf', 'mean_all_llm_preds']
-  intercept: 0.11498731741797802
+  intercept: 0.1149873174179758
   coef[ridge_plus_rf]: +0.053373
   coef[mean_all_llm_preds]: -0.040812
 
@@ -1452,7 +1452,7 @@ Fitted RF residual corrector on n=147 rows
   coef[mean_all_llm_preds]: -0.109700
 Fitted RF residual corrector on n=147 rows
   feats: ['ridge_plus_rf', 'mean_all_llm_preds']
-  intercept: 0.6307523777805542
+  intercept: 0.6307523777805562
   coef[ridge_plus_rf]: -0.028043
   coef[mean_all_llm_preds]: -0.095802
 
@@ -1467,12 +1467,12 @@ Start-year trend correction fitted on n=490 train rows (Ridge alpha=50.0).
   Drop 60%  ->  train n=392  (of 981)  averaging 5 random samples...
 Fitted RF residual corrector on n=107 rows
   feats: ['pred_rf', 'mean_all_llm_preds']
-  intercept: -0.05058185814039243
+  intercept: -0.050581858140392205
   coef[pred_rf]: +0.079281
   coef[mean_all_llm_preds]: +0.007682
 Fitted RF residual corrector on n=107 rows
   feats: ['ridge_plus_rf', 'mean_all_llm_preds']
-  intercept: 0.12031398753951672
+  intercept: 0.12031398753951517
   coef[ridge_plus_rf]: +0.064098
   coef[mean_all_llm_preds]: -0.024132
 
@@ -1484,12 +1484,12 @@ Start-year trend correction fitted on n=392 train rows (Ridge alpha=50.0).
     sample 1/5: BEST R^2=-0.0948  RMSE=0.9687
 Fitted RF residual corrector on n=106 rows
   feats: ['pred_rf', 'mean_all_llm_preds']
-  intercept: -0.32780157065373394
+  intercept: -0.3278015706537343
   coef[pred_rf]: +0.026331
   coef[mean_all_llm_preds]: +0.120739
 Fitted RF residual corrector on n=106 rows
   feats: ['ridge_plus_rf', 'mean_all_llm_preds']
-  intercept: -0.4266183099133484
+  intercept: -0.42661830991335487
   coef[ridge_plus_rf]: +0.100648
   coef[mean_all_llm_preds]: +0.067475
 
@@ -1501,12 +1501,12 @@ Start-year trend correction fitted on n=392 train rows (Ridge alpha=50.0).
     sample 2/5: BEST R^2=-0.0964  RMSE=0.9694
 Fitted RF residual corrector on n=106 rows
   feats: ['pred_rf', 'mean_all_llm_preds']
-  intercept: -0.10638300632674635
+  intercept: -0.10638300632674663
   coef[pred_rf]: +0.182774
   coef[mean_all_llm_preds]: -0.073063
 Fitted RF residual corrector on n=106 rows
   feats: ['ridge_plus_rf', 'mean_all_llm_preds']
-  intercept: -0.036665238634967984
+  intercept: -0.036665238634970926
   coef[ridge_plus_rf]: +0.188052
   coef[mean_all_llm_preds]: -0.099008
 
@@ -1518,12 +1518,12 @@ Start-year trend correction fitted on n=392 train rows (Ridge alpha=50.0).
     sample 3/5: BEST R^2=-0.1111  RMSE=0.9759
 Fitted RF residual corrector on n=129 rows
   feats: ['pred_rf', 'mean_all_llm_preds']
-  intercept: -0.3017937480751972
+  intercept: -0.30179374807519754
   coef[pred_rf]: -0.032023
   coef[mean_all_llm_preds]: +0.160480
 Fitted RF residual corrector on n=129 rows
   feats: ['ridge_plus_rf', 'mean_all_llm_preds']
-  intercept: -0.25755072786521915
+  intercept: -0.2575507278652194
   coef[ridge_plus_rf]: -0.038097
   coef[mean_all_llm_preds]: +0.151814
 
@@ -1535,12 +1535,12 @@ Start-year trend correction fitted on n=392 train rows (Ridge alpha=50.0).
     sample 4/5: BEST R^2=-0.0898  RMSE=0.9663
 Fitted RF residual corrector on n=117 rows
   feats: ['pred_rf', 'mean_all_llm_preds']
-  intercept: -0.057915665763151686
+  intercept: -0.05791566576315141
   coef[pred_rf]: +0.065192
   coef[mean_all_llm_preds]: -0.007023
 Fitted RF residual corrector on n=117 rows
   feats: ['ridge_plus_rf', 'mean_all_llm_preds']
-  intercept: -0.035196890410830184
+  intercept: -0.035196890410829546
   coef[ridge_plus_rf]: +0.072053
   coef[mean_all_llm_preds]: -0.020739
 
@@ -1555,12 +1555,12 @@ Start-year trend correction fitted on n=392 train rows (Ridge alpha=50.0).
   Drop 70%  ->  train n=294  (of 981)  averaging 5 random samples...
 Fitted RF residual corrector on n=93 rows
   feats: ['pred_rf', 'mean_all_llm_preds']
-  intercept: 0.054361075506858925
+  intercept: 0.05436107550685901
   coef[pred_rf]: -0.042324
   coef[mean_all_llm_preds]: +0.078100
 Fitted RF residual corrector on n=93 rows
   feats: ['ridge_plus_rf', 'mean_all_llm_preds']
-  intercept: 0.10965677492775208
+  intercept: 0.10965677492775303
   coef[ridge_plus_rf]: -0.062777
   coef[mean_all_llm_preds]: +0.079162
 
@@ -1572,12 +1572,12 @@ Start-year trend correction fitted on n=294 train rows (Ridge alpha=50.0).
     sample 1/5: BEST R^2=-0.0408  RMSE=0.9445
 Fitted RF residual corrector on n=103 rows
   feats: ['pred_rf', 'mean_all_llm_preds']
-  intercept: -0.5628634354925041
+  intercept: -0.5628634354925036
   coef[pred_rf]: -0.044179
   coef[mean_all_llm_preds]: +0.273261
 Fitted RF residual corrector on n=103 rows
   feats: ['ridge_plus_rf', 'mean_all_llm_preds']
-  intercept: -0.42515827741949774
+  intercept: -0.42515827741949697
   coef[ridge_plus_rf]: -0.087564
   coef[mean_all_llm_preds]: +0.275787
 
@@ -1589,12 +1589,12 @@ Start-year trend correction fitted on n=294 train rows (Ridge alpha=50.0).
     sample 2/5: BEST R^2=-0.0114  RMSE=0.9310
 Fitted RF residual corrector on n=94 rows
   feats: ['pred_rf', 'mean_all_llm_preds']
-  intercept: -0.4241700427456368
+  intercept: -0.42417004274563647
   coef[pred_rf]: +0.025603
   coef[mean_all_llm_preds]: +0.169290
 Fitted RF residual corrector on n=94 rows
   feats: ['ridge_plus_rf', 'mean_all_llm_preds']
-  intercept: -0.4305515589441013
+  intercept: -0.43055155894409997
   coef[ridge_plus_rf]: +0.035706
   coef[mean_all_llm_preds]: +0.159363
 
@@ -1606,12 +1606,12 @@ Start-year trend correction fitted on n=294 train rows (Ridge alpha=50.0).
     sample 3/5: BEST R^2=-0.0483  RMSE=0.9476
 Fitted RF residual corrector on n=92 rows
   feats: ['pred_rf', 'mean_all_llm_preds']
-  intercept: -0.2902311955241422
+  intercept: -0.2902311955241424
   coef[pred_rf]: +0.206017
   coef[mean_all_llm_preds]: -0.059596
 Fitted RF residual corrector on n=92 rows
   feats: ['ridge_plus_rf', 'mean_all_llm_preds']
-  intercept: -0.20694514204101197
+  intercept: -0.20694514204101205
   coef[ridge_plus_rf]: +0.187201
   coef[mean_all_llm_preds]: -0.066020
 
@@ -1628,7 +1628,7 @@ Fitted RF residual corrector on n=84 rows
   coef[mean_all_llm_preds]: -0.004812
 Fitted RF residual corrector on n=84 rows
   feats: ['ridge_plus_rf', 'mean_all_llm_preds']
-  intercept: -0.27172576081000843
+  intercept: -0.27172576081000654
   coef[ridge_plus_rf]: +0.165494
   coef[mean_all_llm_preds]: -0.013983
 
@@ -1643,12 +1643,12 @@ Start-year trend correction fitted on n=294 train rows (Ridge alpha=50.0).
   Drop 80%  ->  train n=196  (of 981)  averaging 5 random samples...
 Fitted RF residual corrector on n=50 rows
   feats: ['pred_rf', 'mean_all_llm_preds']
-  intercept: -0.5520606106283705
+  intercept: -0.5520606106283703
   coef[pred_rf]: +0.370406
   coef[mean_all_llm_preds]: -0.137796
 Fitted RF residual corrector on n=50 rows
   feats: ['ridge_plus_rf', 'mean_all_llm_preds']
-  intercept: -0.6461680782034408
+  intercept: -0.6461680782034424
   coef[ridge_plus_rf]: +0.454115
   coef[mean_all_llm_preds]: -0.203482
 
@@ -1660,12 +1660,12 @@ Start-year trend correction fitted on n=196 train rows (Ridge alpha=50.0).
     sample 1/5: BEST R^2=-0.2793  RMSE=1.0472
 Fitted RF residual corrector on n=57 rows
   feats: ['pred_rf', 'mean_all_llm_preds']
-  intercept: 1.1270791864003489
+  intercept: 1.1270791864003487
   coef[pred_rf]: +0.050904
   coef[mean_all_llm_preds]: -0.315908
 Fitted RF residual corrector on n=57 rows
   feats: ['ridge_plus_rf', 'mean_all_llm_preds']
-  intercept: 1.162471843198881
+  intercept: 1.1624718431988805
   coef[ridge_plus_rf]: +0.052248
   coef[mean_all_llm_preds]: -0.327602
 
@@ -1677,12 +1677,12 @@ Start-year trend correction fitted on n=196 train rows (Ridge alpha=50.0).
     sample 2/5: BEST R^2=-0.3104  RMSE=1.0597
 Fitted RF residual corrector on n=48 rows
   feats: ['pred_rf', 'mean_all_llm_preds']
-  intercept: 0.19635714216606281
+  intercept: 0.19635714216606268
   coef[pred_rf]: -0.072560
   coef[mean_all_llm_preds]: +0.070686
 Fitted RF residual corrector on n=48 rows
   feats: ['ridge_plus_rf', 'mean_all_llm_preds']
-  intercept: 0.22833258238390747
+  intercept: 0.228332582383907
   coef[ridge_plus_rf]: -0.086638
   coef[mean_all_llm_preds]: +0.070495
 
@@ -1694,12 +1694,12 @@ Start-year trend correction fitted on n=196 train rows (Ridge alpha=50.0).
     sample 3/5: BEST R^2=-0.2186  RMSE=1.0205
 Fitted RF residual corrector on n=51 rows
   feats: ['pred_rf', 'mean_all_llm_preds']
-  intercept: -0.1486858162027584
+  intercept: -0.14868581620275861
   coef[pred_rf]: -0.106405
   coef[mean_all_llm_preds]: +0.184191
 Fitted RF residual corrector on n=51 rows
   feats: ['ridge_plus_rf', 'mean_all_llm_preds']
-  intercept: -0.10232116552317982
+  intercept: -0.10232116552318044
   coef[ridge_plus_rf]: -0.081670
   coef[mean_all_llm_preds]: +0.145565
 
@@ -1713,7 +1713,7 @@ Fitted RF residual corrector on n=57 rows
   feats:/home/dmrivers/Code/forecasting_thesis_code/src/utils/scoring_metrics.py:87: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
   corr, _ = spearmanr(y_true, y_pred)
  ['pred_rf', 'mean_all_llm_preds']
-  intercept: -0.7107570996752103
+  intercept: -0.71075709967521
   coef[pred_rf]: +0.199211
   coef[mean_all_llm_preds]: +0.084133
 Fitted RF residual corrector on n=57 rows
@@ -1738,7 +1738,7 @@ Fitted RF residual corrector on n=35 rows
   coef[mean_all_llm_preds]: -0.223633
 Fitted RF residual corrector on n=35 rows
   feats: ['ridge_plus_rf', 'mean_all_llm_preds']
-  intercept: 0.5124801360963958
+  intercept: 0.5124801360963988
   coef[ridge_plus_rf]: +0.180759
   coef[mean_all_llm_preds]: -0.284387
 
@@ -1750,12 +1750,12 @@ Start-year trend correction fitted on n=98 train rows (Ridge alpha=50.0).
     sample 1/5: BEST R^2=-0.1325  RMSE=0.9853
 Fitted RF residual corrector on n=34 rows
   feats: ['pred_rf', 'mean_all_llm_preds']
-  intercept: 0.5782515720943483
+  intercept: 0.5782515720943482
   coef[pred_rf]: -0.068600
   coef[mean_all_llm_preds]: -0.038315
 Fitted RF residual corrector on n=34 rows
   feats: ['ridge_plus_rf', 'mean_all_llm_preds']
-  intercept: 0.31210384063288055
+  intercept: 0.3121038406328807
   coef[ridge_plus_rf]: +0.011137
   coef[mean_all_llm_preds]: -0.045825
 
@@ -1767,12 +1767,12 @@ Start-year trend correction fitted on n=98 train rows (Ridge alpha=50.0).
     sample 2/5: BEST R^2=-0.1157  RMSE=0.9779
 Fitted RF residual corrector on n=35 rows
   feats: ['pred_rf', 'mean_all_llm_preds']
-  intercept: -0.5937894848047293
+  intercept: -0.5937894848047294
   coef[pred_rf]: -0.167411
   coef[mean_all_llm_preds]: +0.394368
 Fitted RF residual corrector on n=35 rows
   feats: ['ridge_plus_rf', 'mean_all_llm_preds']
-  intercept: -0.7634693094445255
+  intercept: -0.763469309444526
   coef[ridge_plus_rf]: -0.091212
   coef[mean_all_llm_preds]: +0.363885
 
@@ -1789,7 +1789,7 @@ Fitted RF residual corrector on n=26 rows
   coef[mean_all_llm_preds]: +0.094969
 Fitted RF residual corrector on n=26 rows
   feats: ['ridge_plus_rf', 'mean_all_llm_preds']
-  intercept: -0.9475722751870364
+  intercept: -0.9475722751870359
   coef[ridge_plus_rf]: +0.221034
   coef[mean_all_llm_preds]: +0.083270
 
@@ -1801,12 +1801,12 @@ Start-year trend correction fitted on n=98 train rows (Ridge alpha=50.0).
     sample 4/5: BEST R^2=-0.2188  RMSE=1.0184
 Fitted RF residual corrector on n=31 rows
   feats: ['pred_rf', 'mean_all_llm_preds']
-  intercept: -0.42606762725476666
+  intercept: -0.42606762725476655
   coef[pred_rf]: -0.196718
   coef[mean_all_llm_preds]: +0.383876
 Fitted RF residual corrector on n=31 rows
   feats: ['ridge_plus_rf', 'mean_all_llm_preds']
-  intercept: -0.8362214202777498
+  intercept: -0.8362214202777504
   coef[ridge_plus_rf]: +0.066932
   coef[mean_all_llm_preds]: +0.234181
 
@@ -2305,7 +2305,7 @@ TEST SET WG PAIRWISE (files covering >= 50% of 200 test activities)
 ================================================================================
 All comparisons complete!
 Output directory: ../../data/forecast_grades
-Completed in 4.24s
+Completed in 4.10s
 
 Figure 2 (2-pane plot) saved to: /home/dmrivers/Code/forecasting_thesis_code/data/forecast_grades/plots/2pane_mean_grade_vs_r2_and_pairwise.png
 
@@ -4632,17 +4632,17 @@ sector_cluster_Capacity_Building_and_Technical_Assistance            0.022845   
 
 
 Bottom 10 features (least important):
-                             feature  importance_abs_1sd  delta_pred_1sd  sd_train
-          llm_features_missing_count        6.938894e-18    6.938894e-18  0.426083
-                          region_AFE        0.000000e+00    0.000000e+00  0.247681
-                         region_MENA        0.000000e+00    0.000000e+00  0.247681
-                          region_ECA        0.000000e+00    0.000000e+00  0.345917
-                          region_SAS        0.000000e+00    0.000000e+00  0.307023
-          feature_completeness_ratio        0.000000e+00    0.000000e+00  0.060869
-                     wgi_any_missing        0.000000e+00    0.000000e+00  0.202296
-            planned_duration_missing        0.000000e+00    0.000000e+00  0.039043
-grp_economic_rate_of_return__percent        0.000000e+00    0.000000e+00  0.497525
-  grp_water_connections__connections        0.000000e+00    0.000000e+00  0.310910
+                                          feature  importance_abs_1sd  delta_pred_1sd  sd_train
+                                     cpia_missing        6.938894e-18   -6.938894e-18  0.499450
+                                   integratedness        0.000000e+00    0.000000e+00  3.117061
+                                       region_LAC        0.000000e+00    0.000000e+00  0.373870
+                                        rep_org_1        0.000000e+00    0.000000e+00  0.163484
+                                   activity_scope        0.000000e+00    0.000000e+00  1.251533
+                       llm_features_missing_count        0.000000e+00    0.000000e+00  0.426083
+                                  wgi_any_missing        0.000000e+00    0.000000e+00  0.202296
+grp_co2_emission_reductions__tonnes_co2e_per_year        0.000000e+00    0.000000e+00  0.167832
+             grp_economic_rate_of_return__percent        0.000000e+00    0.000000e+00  0.497525
+                      grp_generation_capacity__mw        0.000000e+00    0.000000e+00  0.250340
 
 Start-year trend correction fitted on n=348 train rows (Ridge alpha=50.0).
   residual ~ start_year:  slope=+0.0037/yr  intercept=-7.4595
@@ -4731,11 +4731,11 @@ Difference (Full - Simple):
 ================================================================================
 
 ================================================================================
-SAVING ZAGG MODEL OUTPUTS FOR COMPARISON ANALYSIS
-================================================================================
-Saved zagg feature importances to /home/dmrivers/Code/forecasting_thesis_code/data/outcomes_model_outputs/feature_importances.csv/home/dmrivers/Code/forecasting_thesis_code/src/pipeline/L_cost_effectiveness_train_and_score.py:1022: FutureWarning: The previous implementation of stack is deprecated and will be removed in a future version of pandas. See the What's New notes for pandas 2.1.0 for details. Specify future_stack=True to adopt the new implementation and silence this warning.
+SAVING ZAGG MODEL OUTPUTS FOR COMPARISON ANALYSIS/home/dmrivers/Code/forecasting_thesis_code/src/pipeline/L_cost_effectiveness_train_and_score.py:1022: FutureWarning: The previous implementation of stack is deprecated and will be removed in a future version of pandas. See the What's New notes for pandas 2.1.0 for details. Specify future_stack=True to adopt the new implementation and silence this warning.
   s = y_true.stack(dropna=True)  # MultiIndex: (activity_id, outcome_col) -> value
 
+================================================================================
+Saved zagg feature importances to /home/dmrivers/Code/forecasting_thesis_code/data/outcomes_model_outputs/feature_importances.csv
   66 features
 Saved zagg predictions to /home/dmrivers/Code/forecasting_thesis_code/data/outcomes_model_outputs/predictions.csv
   537 predictions
@@ -4936,7 +4936,7 @@ pred_out_raw_benefit_cost_ratios__ratio                                         
 out_raw_benefit_cost_ratios__ratio    1.590061
 
 --- pred for that outcome ---
-pred_value: 0.4230015284231101
+pred_value: 0.42300152842311023
 
 === R2 / RMSE summary (all groups) ===
 variant                        outcome_col    which_distribution which_units  r2_activity  r2_cell_ci_lower  r2_cell_ci_upper  pairwise  pairwise_ci_lower  pairwise_ci_upper  spearman  spearman_ci_lower  spearman_ci_upper  wg_pairwise  wg_pairwise_ci_lower  wg_pairwise_ci_upper  wg_pairwise_n_pairs  wg_pairwise_n_groups  rmse_cell  mae_cell                top1_feat  top1_abs_1sd  n_activities  n_total  n_train  n_val  n_held  n_test  zmodel_r2  zmodel_rmse  zmodel_mae  zmodel_n_rows
@@ -5010,37 +5010,37 @@ sector_cluster_Capacity_Building_and_Technical_Assistance           0.0228445   
              sector_cluster_increased_managed_forest_land         0.000793116    -0.000793116     0.151691
                sector_cluster_reduced_PM2.5_air_pollution         0.000203536     0.000203536    0.0968066
                  sector_cluster_increased_food_production         0.000170125    -0.000170125     0.201583
-                                             cpia_missing         2.08167e-17    -2.08167e-17      0.49945
-                                           integratedness         1.38778e-17     1.38778e-17      3.11706
-                 grp_co2_emission_reductions__tonnes_co2e         1.38778e-17     1.38778e-17     0.233783
-                    grp_financial_rate_of_return__percent         1.38778e-17     1.38778e-17     0.417297
-        grp_co2_emission_reductions__tonnes_co2e_per_year         1.38778e-17    -1.38778e-17     0.167832
-                           grp_benefit_cost_ratios__ratio         1.38778e-17    -1.38778e-17      0.25034
-                        sector_cluster_Climate_adaptation         1.38778e-17     1.38778e-17    0.0223676
-                               llm_features_present_ratio         1.38778e-17     1.38778e-17     0.060869
-                                  sector_clusters_missing         1.38778e-17    -1.38778e-17     0.428849
-                                               region_EAP         1.38778e-17    -1.38778e-17     0.422245
+                                               region_SAS         2.08167e-17     2.08167e-17     0.307023
+                                                rep_org_2         1.38778e-17    -1.38778e-17     0.167832
+                                             umap_missing         1.38778e-17     1.38778e-17     0.312824
+                       grp_water_connections__connections         1.38778e-17    -1.38778e-17      0.31091
+                    grp_financial_rate_of_return__percent         1.38778e-17    -1.38778e-17     0.417297
+                                       gdp_percap_missing         1.38778e-17    -1.38778e-17     0.205712
+                                               region_ECA         1.38778e-17    -1.38778e-17     0.345917
+                                  sector_clusters_missing         1.38778e-17     1.38778e-17     0.428849
                                                region_AFW         1.38778e-17     1.38778e-17     0.307023
-                                           activity_scope         6.93889e-18     6.93889e-18      1.25153
-                                          finance_is_loan         6.93889e-18     6.93889e-18     0.423211
-                                                rep_org_2         6.93889e-18    -6.93889e-18     0.167832
-                                               region_LAC         6.93889e-18     6.93889e-18      0.37387
-                                             umap_missing         6.93889e-18    -6.93889e-18     0.312824
-                              planned_expenditure_missing         6.93889e-18    -6.93889e-18    0.0675219
-                              grp_generation_capacity__mw         6.93889e-18    -6.93889e-18      0.25034
-                                       gdp_percap_missing         6.93889e-18     6.93889e-18     0.205712
+                                               region_EAP         1.38778e-17    -1.38778e-17     0.422245
+                                 planned_duration_missing         1.38778e-17    -1.38778e-17    0.0390434
+                               feature_completeness_ratio         1.38778e-17     1.38778e-17     0.060869
+                 grp_co2_emission_reductions__tonnes_co2e         6.93889e-18    -6.93889e-18     0.233783
                                                 rep_org_0         6.93889e-18    -6.93889e-18    0.0390434
-                                                rep_org_1         6.93889e-18     6.93889e-18     0.163484
-                               llm_features_missing_count         6.93889e-18     6.93889e-18     0.426083
-                                               region_AFE                   0               0     0.247681
-                                              region_MENA                   0               0     0.247681
-                                               region_ECA                   0               0     0.345917
-                                               region_SAS                   0               0     0.307023
-                               feature_completeness_ratio                   0               0     0.060869
+                                          finance_is_loan         6.93889e-18    -6.93889e-18     0.423211
+                                               region_AFE         6.93889e-18    -6.93889e-18     0.247681
+                              planned_expenditure_missing         6.93889e-18    -6.93889e-18    0.0675219
+                           grp_benefit_cost_ratios__ratio         6.93889e-18     6.93889e-18      0.25034
+                                              region_MENA         6.93889e-18     6.93889e-18     0.247681
+                               llm_features_present_ratio         6.93889e-18    -6.93889e-18     0.060869
+                        sector_cluster_Climate_adaptation         6.93889e-18    -6.93889e-18    0.0223676
+                                             cpia_missing         6.93889e-18    -6.93889e-18      0.49945
+                                           integratedness                   0               0      3.11706
+                                               region_LAC                   0               0      0.37387
+                                                rep_org_1                   0               0     0.163484
+                                           activity_scope                   0               0      1.25153
+                               llm_features_missing_count                   0               0     0.426083
                                           wgi_any_missing                   0               0     0.202296
-                                 planned_duration_missing                   0               0    0.0390434
+        grp_co2_emission_reductions__tonnes_co2e_per_year                   0               0     0.167832
                      grp_economic_rate_of_return__percent                   0               0     0.497525
-                       grp_water_connections__connections                   0               0      0.31091
+                              grp_generation_capacity__mw                   0               0      0.25034
 
 ====================================================================================================
 raw  out_raw_benefit_cost_ratios__ratio
@@ -5052,54 +5052,54 @@ raw  out_raw_benefit_cost_ratios__ratio
                                  expenditure_per_year_log         0.000317639     0.000317639      1.06746
                                                   targets         0.000273342    -0.000273342       13.421
                                   log_planned_expenditure         0.000118451     0.000118451      1.01671
-                                                  context         1.11022e-16     1.11022e-16      15.8806
-                                               region_SAS         8.32667e-17    -8.32667e-17     0.355139
-                                  implementer_performance         5.55112e-17    -5.55112e-17      5.96626
-                                           activity_scope         5.55112e-17    -5.55112e-17      1.44244
-                                              region_MENA         5.55112e-17     5.55112e-17     0.216335
-                                               region_AFE         5.55112e-17    -5.55112e-17     0.216335
-                                                rep_org_0         5.55112e-17     5.55112e-17        0.127
-                                               gdp_percap         5.55112e-17    -5.55112e-17     0.944356
-                                               region_ECA         5.55112e-17     5.55112e-17     0.319058
                                                region_EAP         5.55112e-17     5.55112e-17     0.441142
-                                                  umap3_y         5.55112e-17     5.55112e-17      1.07142
-                                                  umap3_x         5.55112e-17     5.55112e-17       1.9472
-                                          finance_is_loan         5.55112e-17    -5.55112e-17     0.477134
-                                               cpia_score         5.55112e-17    -5.55112e-17     0.266264
-                                                    risks         5.55112e-17     5.55112e-17      19.7492
-                                           integratedness         5.55112e-17    -5.55112e-17      4.33585
-                                       gdp_percap_missing         5.55112e-17    -5.55112e-17     0.216335
-                              planned_expenditure_missing         5.55112e-17    -5.55112e-17        0.127
-                    sector_cluster_Urban_flood_protection         5.55112e-17    -5.55112e-17     0.245658
-         sector_cluster_Land_acquisition_and_resettlement         5.55112e-17    -5.55112e-17     0.159048
-                             sector_cluster_Contingencies         5.55112e-17    -5.55112e-17    0.0270975
-               sector_cluster_reduced_PM2.5_air_pollution         5.55112e-17     5.55112e-17     0.119557
-                                                  umap3_z         5.55112e-17     5.55112e-17        1.095
-                  sector_cluster_Green_growth_initiatives         5.55112e-17     5.55112e-17   0.00873085
-                                             cpia_missing         5.55112e-17     5.55112e-17     0.497482
-                         sector_cluster_Financing_charges         5.55112e-17    -5.55112e-17    0.0146561
-  sector_cluster_more_people_with_drinking_water_services         5.55112e-17    -5.55112e-17     0.274922
+                                               region_SAS         5.55112e-17     5.55112e-17     0.355139
+             sector_cluster_increased_managed_forest_land         5.55112e-17     5.55112e-17     0.152487
+         sector_cluster_Improved_transport_infrastructure         5.55112e-17    -5.55112e-17     0.222004
+                    sector_cluster_Urban_flood_protection         5.55112e-17     5.55112e-17     0.245658
                                              umap_missing         5.55112e-17     5.55112e-17     0.398304
-                                                  finance                   0               0      8.66445
-                                               complexity                   0               0       18.231
-                                                rep_org_2                   0               0     0.178127
-                                                rep_org_1                   0               0        0.127
-                                               region_LAC                   0               0     0.319058
+                                          sector_distance         5.55112e-17     5.55112e-17    0.0415329
+                                         country_distance         5.55112e-17     5.55112e-17    0.0336744
+                  sector_cluster_Road_safety_improvements         5.55112e-17    -5.55112e-17     0.201265
+                 sector_cluster_increased_food_production         5.55112e-17    -5.55112e-17     0.213898
+                                                  umap3_y         5.55112e-17    -5.55112e-17      1.07142
+                                                  umap3_x         5.55112e-17     5.55112e-17       1.9472
+                                          finance_is_loan         5.55112e-17     5.55112e-17     0.477134
+                                               gdp_percap         5.55112e-17    -5.55112e-17     0.944356
+                                                  finance         5.55112e-17     5.55112e-17      8.66445
+                                               region_LAC         5.55112e-17    -5.55112e-17     0.319058
+                                          wgi_any_missing         5.55112e-17     5.55112e-17     0.216335
+                                               region_ECA                   0               0     0.319058
+                                              region_MENA                   0               0     0.216335
                                                region_AFW                   0               0     0.337972
+                                                rep_org_2                   0               0     0.178127
+                                           activity_scope                   0               0      1.44244
+                                               region_AFE                   0               0     0.216335
+                                                rep_org_1                   0               0        0.127
+                                               cpia_score                   0               0     0.266264
+                                                  context                   0               0      15.8806
+                                                    risks                   0               0      19.7492
+                                           integratedness                   0               0      4.33585
+                                  implementer_performance                   0               0      5.96626
+                                               complexity                   0               0       18.231
+                                                rep_org_0                   0               0        0.127
+                  sector_cluster_Green_growth_initiatives                   0               0   0.00873085
+  sector_cluster_more_people_with_drinking_water_services                   0               0     0.274922
                         sector_cluster_Project_Management                   0               0    0.0455351
-                        sector_cluster_Climate_adaptation                   0               0    0.0323273
-sector_cluster_Capacity_Building_and_Technical_Assistance                   0               0    0.0631391
-             sector_cluster_increased_managed_forest_land                   0               0     0.152487
-                  sector_cluster_Road_safety_improvements                   0               0     0.201265
-         sector_cluster_Improved_transport_infrastructure                   0               0     0.222004
-                 sector_cluster_increased_food_production                   0               0     0.213898
                      sector_cluster_reduced_CO2_emissions                   0               0     0.235274
            sector_cluster_Institutional_capacity_building                   0               0    0.0621096
-                                 governance_missing_count                   0               0      1.30502
+                        sector_cluster_Climate_adaptation                   0               0    0.0323273
+               sector_cluster_reduced_PM2.5_air_pollution                   0               0     0.119557
+sector_cluster_Capacity_Building_and_Technical_Assistance                   0               0    0.0631391
+                             sector_cluster_Contingencies                   0               0    0.0270975
+                                                  umap3_z                   0               0        1.095
+                              planned_expenditure_missing                   0               0        0.127
                                   sector_clusters_missing                   0               0     0.449749
-                                         country_distance                   0               0    0.0336744
-                                          wgi_any_missing                   0               0     0.216335
-                                          sector_distance                   0               0    0.0415329
+                                       gdp_percap_missing                   0               0     0.216335
+                                 governance_missing_count                   0               0      1.30502
+                         sector_cluster_Financing_charges                   0               0    0.0146561
+         sector_cluster_Land_acquisition_and_resettlement                   0               0     0.159048
+                                             cpia_missing                   0               0     0.497482
 
 
 WARNING: DROP_INCOMPLETE=True. Training/val/held will EXCLUDE incomplete activities.
@@ -5641,7 +5641,7 @@ pred_out_raw_economic_rate_of_return__percent                                   
 out_raw_economic_rate_of_return__percent    146.4
 
 --- pred for that outcome ---
-pred_value: 27.850807137843738
+pred_value: 27.850807137843734
 
 === R2 / RMSE summary (all groups) ===
 variant                              outcome_col      which_distribution which_units  r2_activity  r2_cell_ci_lower  r2_cell_ci_upper  pairwise  pairwise_ci_lower  pairwise_ci_upper  spearman  spearman_ci_lower  spearman_ci_upper  wg_pairwise  wg_pairwise_ci_lower  wg_pairwise_ci_upper  wg_pairwise_n_pairs  wg_pairwise_n_groups  rmse_cell  mae_cell                             top1_feat  top1_abs_1sd  n_activities  n_total  n_train  n_val  n_held  n_test  zmodel_r2  zmodel_rmse  zmodel_mae  zmodel_n_rows
@@ -5717,37 +5717,37 @@ sector_cluster_Capacity_Building_and_Technical_Assistance           0.0228445   
              sector_cluster_increased_managed_forest_land         0.000793116    -0.000793116     0.151691
                sector_cluster_reduced_PM2.5_air_pollution         0.000203536     0.000203536    0.0968066
                  sector_cluster_increased_food_production         0.000170125    -0.000170125     0.201583
-                                             cpia_missing         2.08167e-17    -2.08167e-17      0.49945
-                                           integratedness         1.38778e-17     1.38778e-17      3.11706
-                 grp_co2_emission_reductions__tonnes_co2e         1.38778e-17     1.38778e-17     0.233783
-                    grp_financial_rate_of_return__percent         1.38778e-17     1.38778e-17     0.417297
-        grp_co2_emission_reductions__tonnes_co2e_per_year         1.38778e-17    -1.38778e-17     0.167832
-                           grp_benefit_cost_ratios__ratio         1.38778e-17    -1.38778e-17      0.25034
-                        sector_cluster_Climate_adaptation         1.38778e-17     1.38778e-17    0.0223676
-                               llm_features_present_ratio         1.38778e-17     1.38778e-17     0.060869
-                                  sector_clusters_missing         1.38778e-17    -1.38778e-17     0.428849
-                                               region_EAP         1.38778e-17    -1.38778e-17     0.422245
+                                               region_SAS         2.08167e-17     2.08167e-17     0.307023
+                                                rep_org_2         1.38778e-17    -1.38778e-17     0.167832
+                                             umap_missing         1.38778e-17     1.38778e-17     0.312824
+                       grp_water_connections__connections         1.38778e-17    -1.38778e-17      0.31091
+                    grp_financial_rate_of_return__percent         1.38778e-17    -1.38778e-17     0.417297
+                                       gdp_percap_missing         1.38778e-17    -1.38778e-17     0.205712
+                                               region_ECA         1.38778e-17    -1.38778e-17     0.345917
+                                  sector_clusters_missing         1.38778e-17     1.38778e-17     0.428849
                                                region_AFW         1.38778e-17     1.38778e-17     0.307023
-                                           activity_scope         6.93889e-18     6.93889e-18      1.25153
-                                          finance_is_loan         6.93889e-18     6.93889e-18     0.423211
-                                                rep_org_2         6.93889e-18    -6.93889e-18     0.167832
-                                               region_LAC         6.93889e-18     6.93889e-18      0.37387
-                                             umap_missing         6.93889e-18    -6.93889e-18     0.312824
-                              planned_expenditure_missing         6.93889e-18    -6.93889e-18    0.0675219
-                              grp_generation_capacity__mw         6.93889e-18    -6.93889e-18      0.25034
-                                       gdp_percap_missing         6.93889e-18     6.93889e-18     0.205712
+                                               region_EAP         1.38778e-17    -1.38778e-17     0.422245
+                                 planned_duration_missing         1.38778e-17    -1.38778e-17    0.0390434
+                               feature_completeness_ratio         1.38778e-17     1.38778e-17     0.060869
+                 grp_co2_emission_reductions__tonnes_co2e         6.93889e-18    -6.93889e-18     0.233783
                                                 rep_org_0         6.93889e-18    -6.93889e-18    0.0390434
-                                                rep_org_1         6.93889e-18     6.93889e-18     0.163484
-                               llm_features_missing_count         6.93889e-18     6.93889e-18     0.426083
-                                               region_AFE                   0               0     0.247681
-                                              region_MENA                   0               0     0.247681
-                                               region_ECA                   0               0     0.345917
-                                               region_SAS                   0               0     0.307023
-                               feature_completeness_ratio                   0               0     0.060869
+                                          finance_is_loan         6.93889e-18    -6.93889e-18     0.423211
+                                               region_AFE         6.93889e-18    -6.93889e-18     0.247681
+                              planned_expenditure_missing         6.93889e-18    -6.93889e-18    0.0675219
+                           grp_benefit_cost_ratios__ratio         6.93889e-18     6.93889e-18      0.25034
+                                              region_MENA         6.93889e-18     6.93889e-18     0.247681
+                               llm_features_present_ratio         6.93889e-18    -6.93889e-18     0.060869
+                        sector_cluster_Climate_adaptation         6.93889e-18    -6.93889e-18    0.0223676
+                                             cpia_missing         6.93889e-18    -6.93889e-18      0.49945
+                                           integratedness                   0               0      3.11706
+                                               region_LAC                   0               0      0.37387
+                                                rep_org_1                   0               0     0.163484
+                                           activity_scope                   0               0      1.25153
+                               llm_features_missing_count                   0               0     0.426083
                                           wgi_any_missing                   0               0     0.202296
-                                 planned_duration_missing                   0               0    0.0390434
+        grp_co2_emission_reductions__tonnes_co2e_per_year                   0               0     0.167832
                      grp_economic_rate_of_return__percent                   0               0     0.497525
-                       grp_water_connections__connections                   0               0      0.31091
+                              grp_generation_capacity__mw                   0               0      0.25034
 
 ====================================================================================================
 raw  out_raw_benefit_cost_ratios__ratio
@@ -5759,54 +5759,54 @@ raw  out_raw_benefit_cost_ratios__ratio
                                  expenditure_per_year_log         0.000317639     0.000317639      1.06746
                                                   targets         0.000273342    -0.000273342       13.421
                                   log_planned_expenditure         0.000118451     0.000118451      1.01671
-                                                  context         1.11022e-16     1.11022e-16      15.8806
-                                               region_SAS         8.32667e-17    -8.32667e-17     0.355139
-                                  implementer_performance         5.55112e-17    -5.55112e-17      5.96626
-                                           activity_scope         5.55112e-17    -5.55112e-17      1.44244
-                                              region_MENA         5.55112e-17     5.55112e-17     0.216335
-                                               region_AFE         5.55112e-17    -5.55112e-17     0.216335
-                                                rep_org_0         5.55112e-17     5.55112e-17        0.127
-                                               gdp_percap         5.55112e-17    -5.55112e-17     0.944356
-                                               region_ECA         5.55112e-17     5.55112e-17     0.319058
                                                region_EAP         5.55112e-17     5.55112e-17     0.441142
-                                                  umap3_y         5.55112e-17     5.55112e-17      1.07142
-                                                  umap3_x         5.55112e-17     5.55112e-17       1.9472
-                                          finance_is_loan         5.55112e-17    -5.55112e-17     0.477134
-                                               cpia_score         5.55112e-17    -5.55112e-17     0.266264
-                                                    risks         5.55112e-17     5.55112e-17      19.7492
-                                           integratedness         5.55112e-17    -5.55112e-17      4.33585
-                                       gdp_percap_missing         5.55112e-17    -5.55112e-17     0.216335
-                              planned_expenditure_missing         5.55112e-17    -5.55112e-17        0.127
-                    sector_cluster_Urban_flood_protection         5.55112e-17    -5.55112e-17     0.245658
-         sector_cluster_Land_acquisition_and_resettlement         5.55112e-17    -5.55112e-17     0.159048
-                             sector_cluster_Contingencies         5.55112e-17    -5.55112e-17    0.0270975
-               sector_cluster_reduced_PM2.5_air_pollution         5.55112e-17     5.55112e-17     0.119557
-                                                  umap3_z         5.55112e-17     5.55112e-17        1.095
-                  sector_cluster_Green_growth_initiatives         5.55112e-17     5.55112e-17   0.00873085
-                                             cpia_missing         5.55112e-17     5.55112e-17     0.497482
-                         sector_cluster_Financing_charges         5.55112e-17    -5.55112e-17    0.0146561
-  sector_cluster_more_people_with_drinking_water_services         5.55112e-17    -5.55112e-17     0.274922
+                                               region_SAS         5.55112e-17     5.55112e-17     0.355139
+             sector_cluster_increased_managed_forest_land         5.55112e-17     5.55112e-17     0.152487
+         sector_cluster_Improved_transport_infrastructure         5.55112e-17    -5.55112e-17     0.222004
+                    sector_cluster_Urban_flood_protection         5.55112e-17     5.55112e-17     0.245658
                                              umap_missing         5.55112e-17     5.55112e-17     0.398304
-                                                  finance                   0               0      8.66445
-                                               complexity                   0               0       18.231
-                                                rep_org_2                   0               0     0.178127
-                                                rep_org_1                   0               0        0.127
-                                               region_LAC                   0               0     0.319058
+                                          sector_distance         5.55112e-17     5.55112e-17    0.0415329
+                                         country_distance         5.55112e-17     5.55112e-17    0.0336744
+                  sector_cluster_Road_safety_improvements         5.55112e-17    -5.55112e-17     0.201265
+                 sector_cluster_increased_food_production         5.55112e-17    -5.55112e-17     0.213898
+                                                  umap3_y         5.55112e-17    -5.55112e-17      1.07142
+                                                  umap3_x         5.55112e-17     5.55112e-17       1.9472
+                                          finance_is_loan         5.55112e-17     5.55112e-17     0.477134
+                                               gdp_percap         5.55112e-17    -5.55112e-17     0.944356
+                                                  finance         5.55112e-17     5.55112e-17      8.66445
+                                               region_LAC         5.55112e-17    -5.55112e-17     0.319058
+                                          wgi_any_missing         5.55112e-17     5.55112e-17     0.216335
+                                               region_ECA                   0               0     0.319058
+                                              region_MENA                   0               0     0.216335
                                                region_AFW                   0               0     0.337972
+                                                rep_org_2                   0               0     0.178127
+                                           activity_scope                   0               0      1.44244
+                                               region_AFE                   0               0     0.216335
+                                                rep_org_1                   0               0        0.127
+                                               cpia_score                   0               0     0.266264
+                                                  context                   0               0      15.8806
+                                                    risks                   0               0      19.7492
+                                           integratedness                   0               0      4.33585
+                                  implementer_performance                   0               0      5.96626
+                                               complexity                   0               0       18.231
+                                                rep_org_0                   0               0        0.127
+                  sector_cluster_Green_growth_initiatives                   0               0   0.00873085
+  sector_cluster_more_people_with_drinking_water_services                   0               0     0.274922
                         sector_cluster_Project_Management                   0               0    0.0455351
-                        sector_cluster_Climate_adaptation                   0               0    0.0323273
-sector_cluster_Capacity_Building_and_Technical_Assistance                   0               0    0.0631391
-             sector_cluster_increased_managed_forest_land                   0               0     0.152487
-                  sector_cluster_Road_safety_improvements                   0               0     0.201265
-         sector_cluster_Improved_transport_infrastructure                   0               0     0.222004
-                 sector_cluster_increased_food_production                   0               0     0.213898
                      sector_cluster_reduced_CO2_emissions                   0               0     0.235274
            sector_cluster_Institutional_capacity_building                   0               0    0.0621096
-                                 governance_missing_count                   0               0      1.30502
+                        sector_cluster_Climate_adaptation                   0               0    0.0323273
+               sector_cluster_reduced_PM2.5_air_pollution                   0               0     0.119557
+sector_cluster_Capacity_Building_and_Technical_Assistance                   0               0    0.0631391
+                             sector_cluster_Contingencies                   0               0    0.0270975
+                                                  umap3_z                   0               0        1.095
+                              planned_expenditure_missing                   0               0        0.127
                                   sector_clusters_missing                   0               0     0.449749
-                                         country_distance                   0               0    0.0336744
-                                          wgi_any_missing                   0               0     0.216335
-                                          sector_distance                   0               0    0.0415329
+                                       gdp_percap_missing                   0               0     0.216335
+                                 governance_missing_count                   0               0      1.30502
+                         sector_cluster_Financing_charges                   0               0    0.0146561
+         sector_cluster_Land_acquisition_and_resettlement                   0               0     0.159048
+                                             cpia_missing                   0               0     0.497482
 
 ====================================================================================================
 raw  out_raw_economic_rate_of_return__percent
@@ -5844,8 +5844,8 @@ sector_cluster_Capacity_Building_and_Technical_Assistance            0.811968   
                              sector_cluster_Contingencies            0.225362       -0.225362     0.067168
                                                   targets            0.211617       -0.211617      12.1338
                                               region_MENA            0.209969       -0.209969     0.213994
-                                                rep_org_1            0.207192       -0.207192     0.149221
                                                 rep_org_2            0.207192        0.207192     0.149221
+                                                rep_org_1            0.207192       -0.207192     0.149221
                                            activity_scope            0.176861       -0.176861      1.30086
                                                   finance            0.174958       -0.174958      7.97318
                                   implementer_performance            0.158385       -0.158385      8.50505
@@ -6403,7 +6403,7 @@ pred_out_raw_financial_rate_of_return__percent                                  
 out_raw_financial_rate_of_return__percent    61.0
 
 --- pred for that outcome ---
-pred_value: 34.011767568678756
+pred_value: 34.01176756867876
 
 === R2 / RMSE summary (all groups) ===
 variant                               outcome_col       which_distribution which_units  r2_activity  r2_cell_ci_lower  r2_cell_ci_upper  pairwise  pairwise_ci_lower  pairwise_ci_upper  spearman  spearman_ci_lower  spearman_ci_upper  wg_pairwise  wg_pairwise_ci_lower  wg_pairwise_ci_upper  wg_pairwise_n_pairs  wg_pairwise_n_groups  rmse_cell  mae_cell                             top1_feat  top1_abs_1sd  n_activities  n_total  n_train  n_val  n_held  n_test  zmodel_r2  zmodel_rmse  zmodel_mae  zmodel_n_rows
@@ -6481,37 +6481,37 @@ sector_cluster_Capacity_Building_and_Technical_Assistance           0.0228445   
              sector_cluster_increased_managed_forest_land         0.000793116    -0.000793116     0.151691
                sector_cluster_reduced_PM2.5_air_pollution         0.000203536     0.000203536    0.0968066
                  sector_cluster_increased_food_production         0.000170125    -0.000170125     0.201583
-                                             cpia_missing         2.08167e-17    -2.08167e-17      0.49945
-                                           integratedness         1.38778e-17     1.38778e-17      3.11706
-                 grp_co2_emission_reductions__tonnes_co2e         1.38778e-17     1.38778e-17     0.233783
-                    grp_financial_rate_of_return__percent         1.38778e-17     1.38778e-17     0.417297
-        grp_co2_emission_reductions__tonnes_co2e_per_year         1.38778e-17    -1.38778e-17     0.167832
-                           grp_benefit_cost_ratios__ratio         1.38778e-17    -1.38778e-17      0.25034
-                        sector_cluster_Climate_adaptation         1.38778e-17     1.38778e-17    0.0223676
-                               llm_features_present_ratio         1.38778e-17     1.38778e-17     0.060869
-                                  sector_clusters_missing         1.38778e-17    -1.38778e-17     0.428849
-                                               region_EAP         1.38778e-17    -1.38778e-17     0.422245
+                                               region_SAS         2.08167e-17     2.08167e-17     0.307023
+                                                rep_org_2         1.38778e-17    -1.38778e-17     0.167832
+                                             umap_missing         1.38778e-17     1.38778e-17     0.312824
+                       grp_water_connections__connections         1.38778e-17    -1.38778e-17      0.31091
+                    grp_financial_rate_of_return__percent         1.38778e-17    -1.38778e-17     0.417297
+                                       gdp_percap_missing         1.38778e-17    -1.38778e-17     0.205712
+                                               region_ECA         1.38778e-17    -1.38778e-17     0.345917
+                                  sector_clusters_missing         1.38778e-17     1.38778e-17     0.428849
                                                region_AFW         1.38778e-17     1.38778e-17     0.307023
-                                           activity_scope         6.93889e-18     6.93889e-18      1.25153
-                                          finance_is_loan         6.93889e-18     6.93889e-18     0.423211
-                                                rep_org_2         6.93889e-18    -6.93889e-18     0.167832
-                                               region_LAC         6.93889e-18     6.93889e-18      0.37387
-                                             umap_missing         6.93889e-18    -6.93889e-18     0.312824
-                              planned_expenditure_missing         6.93889e-18    -6.93889e-18    0.0675219
-                              grp_generation_capacity__mw         6.93889e-18    -6.93889e-18      0.25034
-                                       gdp_percap_missing         6.93889e-18     6.93889e-18     0.205712
+                                               region_EAP         1.38778e-17    -1.38778e-17     0.422245
+                                 planned_duration_missing         1.38778e-17    -1.38778e-17    0.0390434
+                               feature_completeness_ratio         1.38778e-17     1.38778e-17     0.060869
+                 grp_co2_emission_reductions__tonnes_co2e         6.93889e-18    -6.93889e-18     0.233783
                                                 rep_org_0         6.93889e-18    -6.93889e-18    0.0390434
-                                                rep_org_1         6.93889e-18     6.93889e-18     0.163484
-                               llm_features_missing_count         6.93889e-18     6.93889e-18     0.426083
-                                               region_AFE                   0               0     0.247681
-                                              region_MENA                   0               0     0.247681
-                                               region_ECA                   0               0     0.345917
-                                               region_SAS                   0               0     0.307023
-                               feature_completeness_ratio                   0               0     0.060869
+                                          finance_is_loan         6.93889e-18    -6.93889e-18     0.423211
+                                               region_AFE         6.93889e-18    -6.93889e-18     0.247681
+                              planned_expenditure_missing         6.93889e-18    -6.93889e-18    0.0675219
+                           grp_benefit_cost_ratios__ratio         6.93889e-18     6.93889e-18      0.25034
+                                              region_MENA         6.93889e-18     6.93889e-18     0.247681
+                               llm_features_present_ratio         6.93889e-18    -6.93889e-18     0.060869
+                        sector_cluster_Climate_adaptation         6.93889e-18    -6.93889e-18    0.0223676
+                                             cpia_missing         6.93889e-18    -6.93889e-18      0.49945
+                                           integratedness                   0               0      3.11706
+                                               region_LAC                   0               0      0.37387
+                                                rep_org_1                   0               0     0.163484
+                                           activity_scope                   0               0      1.25153
+                               llm_features_missing_count                   0               0     0.426083
                                           wgi_any_missing                   0               0     0.202296
-                                 planned_duration_missing                   0               0    0.0390434
+        grp_co2_emission_reductions__tonnes_co2e_per_year                   0               0     0.167832
                      grp_economic_rate_of_return__percent                   0               0     0.497525
-                       grp_water_connections__connections                   0               0      0.31091
+                              grp_generation_capacity__mw                   0               0      0.25034
 
 ====================================================================================================
 raw  out_raw_benefit_cost_ratios__ratio
@@ -6523,54 +6523,54 @@ raw  out_raw_benefit_cost_ratios__ratio
                                  expenditure_per_year_log         0.000317639     0.000317639      1.06746
                                                   targets         0.000273342    -0.000273342       13.421
                                   log_planned_expenditure         0.000118451     0.000118451      1.01671
-                                                  context         1.11022e-16     1.11022e-16      15.8806
-                                               region_SAS         8.32667e-17    -8.32667e-17     0.355139
-                                  implementer_performance         5.55112e-17    -5.55112e-17      5.96626
-                                           activity_scope         5.55112e-17    -5.55112e-17      1.44244
-                                              region_MENA         5.55112e-17     5.55112e-17     0.216335
-                                               region_AFE         5.55112e-17    -5.55112e-17     0.216335
-                                                rep_org_0         5.55112e-17     5.55112e-17        0.127
-                                               gdp_percap         5.55112e-17    -5.55112e-17     0.944356
-                                               region_ECA         5.55112e-17     5.55112e-17     0.319058
                                                region_EAP         5.55112e-17     5.55112e-17     0.441142
-                                                  umap3_y         5.55112e-17     5.55112e-17      1.07142
-                                                  umap3_x         5.55112e-17     5.55112e-17       1.9472
-                                          finance_is_loan         5.55112e-17    -5.55112e-17     0.477134
-                                               cpia_score         5.55112e-17    -5.55112e-17     0.266264
-                                                    risks         5.55112e-17     5.55112e-17      19.7492
-                                           integratedness         5.55112e-17    -5.55112e-17      4.33585
-                                       gdp_percap_missing         5.55112e-17    -5.55112e-17     0.216335
-                              planned_expenditure_missing         5.55112e-17    -5.55112e-17        0.127
-                    sector_cluster_Urban_flood_protection         5.55112e-17    -5.55112e-17     0.245658
-         sector_cluster_Land_acquisition_and_resettlement         5.55112e-17    -5.55112e-17     0.159048
-                             sector_cluster_Contingencies         5.55112e-17    -5.55112e-17    0.0270975
-               sector_cluster_reduced_PM2.5_air_pollution         5.55112e-17     5.55112e-17     0.119557
-                                                  umap3_z         5.55112e-17     5.55112e-17        1.095
-                  sector_cluster_Green_growth_initiatives         5.55112e-17     5.55112e-17   0.00873085
-                                             cpia_missing         5.55112e-17     5.55112e-17     0.497482
-                         sector_cluster_Financing_charges         5.55112e-17    -5.55112e-17    0.0146561
-  sector_cluster_more_people_with_drinking_water_services         5.55112e-17    -5.55112e-17     0.274922
+                                               region_SAS         5.55112e-17     5.55112e-17     0.355139
+             sector_cluster_increased_managed_forest_land         5.55112e-17     5.55112e-17     0.152487
+         sector_cluster_Improved_transport_infrastructure         5.55112e-17    -5.55112e-17     0.222004
+                    sector_cluster_Urban_flood_protection         5.55112e-17     5.55112e-17     0.245658
                                              umap_missing         5.55112e-17     5.55112e-17     0.398304
-                                                  finance                   0               0      8.66445
-                                               complexity                   0               0       18.231
-                                                rep_org_2                   0               0     0.178127
-                                                rep_org_1                   0               0        0.127
-                                               region_LAC                   0               0     0.319058
+                                          sector_distance         5.55112e-17     5.55112e-17    0.0415329
+                                         country_distance         5.55112e-17     5.55112e-17    0.0336744
+                  sector_cluster_Road_safety_improvements         5.55112e-17    -5.55112e-17     0.201265
+                 sector_cluster_increased_food_production         5.55112e-17    -5.55112e-17     0.213898
+                                                  umap3_y         5.55112e-17    -5.55112e-17      1.07142
+                                                  umap3_x         5.55112e-17     5.55112e-17       1.9472
+                                          finance_is_loan         5.55112e-17     5.55112e-17     0.477134
+                                               gdp_percap         5.55112e-17    -5.55112e-17     0.944356
+                                                  finance         5.55112e-17     5.55112e-17      8.66445
+                                               region_LAC         5.55112e-17    -5.55112e-17     0.319058
+                                          wgi_any_missing         5.55112e-17     5.55112e-17     0.216335
+                                               region_ECA                   0               0     0.319058
+                                              region_MENA                   0               0     0.216335
                                                region_AFW                   0               0     0.337972
+                                                rep_org_2                   0               0     0.178127
+                                           activity_scope                   0               0      1.44244
+                                               region_AFE                   0               0     0.216335
+                                                rep_org_1                   0               0        0.127
+                                               cpia_score                   0               0     0.266264
+                                                  context                   0               0      15.8806
+                                                    risks                   0               0      19.7492
+                                           integratedness                   0               0      4.33585
+                                  implementer_performance                   0               0      5.96626
+                                               complexity                   0               0       18.231
+                                                rep_org_0                   0               0        0.127
+                  sector_cluster_Green_growth_initiatives                   0               0   0.00873085
+  sector_cluster_more_people_with_drinking_water_services                   0               0     0.274922
                         sector_cluster_Project_Management                   0               0    0.0455351
-                        sector_cluster_Climate_adaptation                   0               0    0.0323273
-sector_cluster_Capacity_Building_and_Technical_Assistance                   0               0    0.0631391
-             sector_cluster_increased_managed_forest_land                   0               0     0.152487
-                  sector_cluster_Road_safety_improvements                   0               0     0.201265
-         sector_cluster_Improved_transport_infrastructure                   0               0     0.222004
-                 sector_cluster_increased_food_production                   0               0     0.213898
                      sector_cluster_reduced_CO2_emissions                   0               0     0.235274
            sector_cluster_Institutional_capacity_building                   0               0    0.0621096
-                                 governance_missing_count                   0               0      1.30502
+                        sector_cluster_Climate_adaptation                   0               0    0.0323273
+               sector_cluster_reduced_PM2.5_air_pollution                   0               0     0.119557
+sector_cluster_Capacity_Building_and_Technical_Assistance                   0               0    0.0631391
+                             sector_cluster_Contingencies                   0               0    0.0270975
+                                                  umap3_z                   0               0        1.095
+                              planned_expenditure_missing                   0               0        0.127
                                   sector_clusters_missing                   0               0     0.449749
-                                         country_distance                   0               0    0.0336744
-                                          wgi_any_missing                   0               0     0.216335
-                                          sector_distance                   0               0    0.0415329
+                                       gdp_percap_missing                   0               0     0.216335
+                                 governance_missing_count                   0               0      1.30502
+                         sector_cluster_Financing_charges                   0               0    0.0146561
+         sector_cluster_Land_acquisition_and_resettlement                   0               0     0.159048
+                                             cpia_missing                   0               0     0.497482
 
 ====================================================================================================
 raw  out_raw_economic_rate_of_return__percent
@@ -6608,8 +6608,8 @@ sector_cluster_Capacity_Building_and_Technical_Assistance            0.811968   
                              sector_cluster_Contingencies            0.225362       -0.225362     0.067168
                                                   targets            0.211617       -0.211617      12.1338
                                               region_MENA            0.209969       -0.209969     0.213994
-                                                rep_org_1            0.207192       -0.207192     0.149221
                                                 rep_org_2            0.207192        0.207192     0.149221
+                                                rep_org_1            0.207192       -0.207192     0.149221
                                            activity_scope            0.176861       -0.176861      1.30086
                                                   finance            0.174958       -0.174958      7.97318
                                   implementer_performance            0.158385       -0.158385      8.50505
@@ -7296,37 +7296,37 @@ sector_cluster_Capacity_Building_and_Technical_Assistance           0.0228445   
              sector_cluster_increased_managed_forest_land         0.000793116    -0.000793116     0.151691
                sector_cluster_reduced_PM2.5_air_pollution         0.000203536     0.000203536    0.0968066
                  sector_cluster_increased_food_production         0.000170125    -0.000170125     0.201583
-                                             cpia_missing         2.08167e-17    -2.08167e-17      0.49945
-                                           integratedness         1.38778e-17     1.38778e-17      3.11706
-                 grp_co2_emission_reductions__tonnes_co2e         1.38778e-17     1.38778e-17     0.233783
-                    grp_financial_rate_of_return__percent         1.38778e-17     1.38778e-17     0.417297
-        grp_co2_emission_reductions__tonnes_co2e_per_year         1.38778e-17    -1.38778e-17     0.167832
-                           grp_benefit_cost_ratios__ratio         1.38778e-17    -1.38778e-17      0.25034
-                        sector_cluster_Climate_adaptation         1.38778e-17     1.38778e-17    0.0223676
-                               llm_features_present_ratio         1.38778e-17     1.38778e-17     0.060869
-                                  sector_clusters_missing         1.38778e-17    -1.38778e-17     0.428849
-                                               region_EAP         1.38778e-17    -1.38778e-17     0.422245
+                                               region_SAS         2.08167e-17     2.08167e-17     0.307023
+                                                rep_org_2         1.38778e-17    -1.38778e-17     0.167832
+                                             umap_missing         1.38778e-17     1.38778e-17     0.312824
+                       grp_water_connections__connections         1.38778e-17    -1.38778e-17      0.31091
+                    grp_financial_rate_of_return__percent         1.38778e-17    -1.38778e-17     0.417297
+                                       gdp_percap_missing         1.38778e-17    -1.38778e-17     0.205712
+                                               region_ECA         1.38778e-17    -1.38778e-17     0.345917
+                                  sector_clusters_missing         1.38778e-17     1.38778e-17     0.428849
                                                region_AFW         1.38778e-17     1.38778e-17     0.307023
-                                           activity_scope         6.93889e-18     6.93889e-18      1.25153
-                                          finance_is_loan         6.93889e-18     6.93889e-18     0.423211
-                                                rep_org_2         6.93889e-18    -6.93889e-18     0.167832
-                                               region_LAC         6.93889e-18     6.93889e-18      0.37387
-                                             umap_missing         6.93889e-18    -6.93889e-18     0.312824
-                              planned_expenditure_missing         6.93889e-18    -6.93889e-18    0.0675219
-                              grp_generation_capacity__mw         6.93889e-18    -6.93889e-18      0.25034
-                                       gdp_percap_missing         6.93889e-18     6.93889e-18     0.205712
+                                               region_EAP         1.38778e-17    -1.38778e-17     0.422245
+                                 planned_duration_missing         1.38778e-17    -1.38778e-17    0.0390434
+                               feature_completeness_ratio         1.38778e-17     1.38778e-17     0.060869
+                 grp_co2_emission_reductions__tonnes_co2e         6.93889e-18    -6.93889e-18     0.233783
                                                 rep_org_0         6.93889e-18    -6.93889e-18    0.0390434
-                                                rep_org_1         6.93889e-18     6.93889e-18     0.163484
-                               llm_features_missing_count         6.93889e-18     6.93889e-18     0.426083
-                                               region_AFE                   0               0     0.247681
-                                              region_MENA                   0               0     0.247681
-                                               region_ECA                   0               0     0.345917
-                                               region_SAS                   0               0     0.307023
-                               feature_completeness_ratio                   0               0     0.060869
+                                          finance_is_loan         6.93889e-18    -6.93889e-18     0.423211
+                                               region_AFE         6.93889e-18    -6.93889e-18     0.247681
+                              planned_expenditure_missing         6.93889e-18    -6.93889e-18    0.0675219
+                           grp_benefit_cost_ratios__ratio         6.93889e-18     6.93889e-18      0.25034
+                                              region_MENA         6.93889e-18     6.93889e-18     0.247681
+                               llm_features_present_ratio         6.93889e-18    -6.93889e-18     0.060869
+                        sector_cluster_Climate_adaptation         6.93889e-18    -6.93889e-18    0.0223676
+                                             cpia_missing         6.93889e-18    -6.93889e-18      0.49945
+                                           integratedness                   0               0      3.11706
+                                               region_LAC                   0               0      0.37387
+                                                rep_org_1                   0               0     0.163484
+                                           activity_scope                   0               0      1.25153
+                               llm_features_missing_count                   0               0     0.426083
                                           wgi_any_missing                   0               0     0.202296
-                                 planned_duration_missing                   0               0    0.0390434
+        grp_co2_emission_reductions__tonnes_co2e_per_year                   0               0     0.167832
                      grp_economic_rate_of_return__percent                   0               0     0.497525
-                       grp_water_connections__connections                   0               0      0.31091
+                              grp_generation_capacity__mw                   0               0      0.25034
 
 ====================================================================================================
 raw  out_raw_benefit_cost_ratios__ratio
@@ -7338,54 +7338,54 @@ raw  out_raw_benefit_cost_ratios__ratio
                                  expenditure_per_year_log         0.000317639     0.000317639      1.06746
                                                   targets         0.000273342    -0.000273342       13.421
                                   log_planned_expenditure         0.000118451     0.000118451      1.01671
-                                                  context         1.11022e-16     1.11022e-16      15.8806
-                                               region_SAS         8.32667e-17    -8.32667e-17     0.355139
-                                  implementer_performance         5.55112e-17    -5.55112e-17      5.96626
-                                           activity_scope         5.55112e-17    -5.55112e-17      1.44244
-                                              region_MENA         5.55112e-17     5.55112e-17     0.216335
-                                               region_AFE         5.55112e-17    -5.55112e-17     0.216335
-                                                rep_org_0         5.55112e-17     5.55112e-17        0.127
-                                               gdp_percap         5.55112e-17    -5.55112e-17     0.944356
-                                               region_ECA         5.55112e-17     5.55112e-17     0.319058
                                                region_EAP         5.55112e-17     5.55112e-17     0.441142
-                                                  umap3_y         5.55112e-17     5.55112e-17      1.07142
-                                                  umap3_x         5.55112e-17     5.55112e-17       1.9472
-                                          finance_is_loan         5.55112e-17    -5.55112e-17     0.477134
-                                               cpia_score         5.55112e-17    -5.55112e-17     0.266264
-                                                    risks         5.55112e-17     5.55112e-17      19.7492
-                                           integratedness         5.55112e-17    -5.55112e-17      4.33585
-                                       gdp_percap_missing         5.55112e-17    -5.55112e-17     0.216335
-                              planned_expenditure_missing         5.55112e-17    -5.55112e-17        0.127
-                    sector_cluster_Urban_flood_protection         5.55112e-17    -5.55112e-17     0.245658
-         sector_cluster_Land_acquisition_and_resettlement         5.55112e-17    -5.55112e-17     0.159048
-                             sector_cluster_Contingencies         5.55112e-17    -5.55112e-17    0.0270975
-               sector_cluster_reduced_PM2.5_air_pollution         5.55112e-17     5.55112e-17     0.119557
-                                                  umap3_z         5.55112e-17     5.55112e-17        1.095
-                  sector_cluster_Green_growth_initiatives         5.55112e-17     5.55112e-17   0.00873085
-                                             cpia_missing         5.55112e-17     5.55112e-17     0.497482
-                         sector_cluster_Financing_charges         5.55112e-17    -5.55112e-17    0.0146561
-  sector_cluster_more_people_with_drinking_water_services         5.55112e-17    -5.55112e-17     0.274922
+                                               region_SAS         5.55112e-17     5.55112e-17     0.355139
+             sector_cluster_increased_managed_forest_land         5.55112e-17     5.55112e-17     0.152487
+         sector_cluster_Improved_transport_infrastructure         5.55112e-17    -5.55112e-17     0.222004
+                    sector_cluster_Urban_flood_protection         5.55112e-17     5.55112e-17     0.245658
                                              umap_missing         5.55112e-17     5.55112e-17     0.398304
-                                                  finance                   0               0      8.66445
-                                               complexity                   0               0       18.231
-                                                rep_org_2                   0               0     0.178127
-                                                rep_org_1                   0               0        0.127
-                                               region_LAC                   0               0     0.319058
+                                          sector_distance         5.55112e-17     5.55112e-17    0.0415329
+                                         country_distance         5.55112e-17     5.55112e-17    0.0336744
+                  sector_cluster_Road_safety_improvements         5.55112e-17    -5.55112e-17     0.201265
+                 sector_cluster_increased_food_production         5.55112e-17    -5.55112e-17     0.213898
+                                                  umap3_y         5.55112e-17    -5.55112e-17      1.07142
+                                                  umap3_x         5.55112e-17     5.55112e-17       1.9472
+                                          finance_is_loan         5.55112e-17     5.55112e-17     0.477134
+                                               gdp_percap         5.55112e-17    -5.55112e-17     0.944356
+                                                  finance         5.55112e-17     5.55112e-17      8.66445
+                                               region_LAC         5.55112e-17    -5.55112e-17     0.319058
+                                          wgi_any_missing         5.55112e-17     5.55112e-17     0.216335
+                                               region_ECA                   0               0     0.319058
+                                              region_MENA                   0               0     0.216335
                                                region_AFW                   0               0     0.337972
+                                                rep_org_2                   0               0     0.178127
+                                           activity_scope                   0               0      1.44244
+                                               region_AFE                   0               0     0.216335
+                                                rep_org_1                   0               0        0.127
+                                               cpia_score                   0               0     0.266264
+                                                  context                   0               0      15.8806
+                                                    risks                   0               0      19.7492
+                                           integratedness                   0               0      4.33585
+                                  implementer_performance                   0               0      5.96626
+                                               complexity                   0               0       18.231
+                                                rep_org_0                   0               0        0.127
+                  sector_cluster_Green_growth_initiatives                   0               0   0.00873085
+  sector_cluster_more_people_with_drinking_water_services                   0               0     0.274922
                         sector_cluster_Project_Management                   0               0    0.0455351
-                        sector_cluster_Climate_adaptation                   0               0    0.0323273
-sector_cluster_Capacity_Building_and_Technical_Assistance                   0               0    0.0631391
-             sector_cluster_increased_managed_forest_land                   0               0     0.152487
-                  sector_cluster_Road_safety_improvements                   0               0     0.201265
-         sector_cluster_Improved_transport_infrastructure                   0               0     0.222004
-                 sector_cluster_increased_food_production                   0               0     0.213898
                      sector_cluster_reduced_CO2_emissions                   0               0     0.235274
            sector_cluster_Institutional_capacity_building                   0               0    0.0621096
-                                 governance_missing_count                   0               0      1.30502
+                        sector_cluster_Climate_adaptation                   0               0    0.0323273
+               sector_cluster_reduced_PM2.5_air_pollution                   0               0     0.119557
+sector_cluster_Capacity_Building_and_Technical_Assistance                   0               0    0.0631391
+                             sector_cluster_Contingencies                   0               0    0.0270975
+                                                  umap3_z                   0               0        1.095
+                              planned_expenditure_missing                   0               0        0.127
                                   sector_clusters_missing                   0               0     0.449749
-                                         country_distance                   0               0    0.0336744
-                                          wgi_any_missing                   0               0     0.216335
-                                          sector_distance                   0               0    0.0415329
+                                       gdp_percap_missing                   0               0     0.216335
+                                 governance_missing_count                   0               0      1.30502
+                         sector_cluster_Financing_charges                   0               0    0.0146561
+         sector_cluster_Land_acquisition_and_resettlement                   0               0     0.159048
+                                             cpia_missing                   0               0     0.497482
 
 ====================================================================================================
 raw  out_raw_economic_rate_of_return__percent
@@ -7423,8 +7423,8 @@ sector_cluster_Capacity_Building_and_Technical_Assistance            0.811968   
                              sector_cluster_Contingencies            0.225362       -0.225362     0.067168
                                                   targets            0.211617       -0.211617      12.1338
                                               region_MENA            0.209969       -0.209969     0.213994
-                                                rep_org_1            0.207192       -0.207192     0.149221
                                                 rep_org_2            0.207192        0.207192     0.149221
+                                                rep_org_1            0.207192       -0.207192     0.149221
                                            activity_scope            0.176861       -0.176861      1.30086
                                                   finance            0.174958       -0.174958      7.97318
                                   implementer_performance            0.158385       -0.158385      8.50505
@@ -8218,37 +8218,37 @@ sector_cluster_Capacity_Building_and_Technical_Assistance           0.0228445   
              sector_cluster_increased_managed_forest_land         0.000793116    -0.000793116     0.151691
                sector_cluster_reduced_PM2.5_air_pollution         0.000203536     0.000203536    0.0968066
                  sector_cluster_increased_food_production         0.000170125    -0.000170125     0.201583
-                                             cpia_missing         2.08167e-17    -2.08167e-17      0.49945
-                                           integratedness         1.38778e-17     1.38778e-17      3.11706
-                 grp_co2_emission_reductions__tonnes_co2e         1.38778e-17     1.38778e-17     0.233783
-                    grp_financial_rate_of_return__percent         1.38778e-17     1.38778e-17     0.417297
-        grp_co2_emission_reductions__tonnes_co2e_per_year         1.38778e-17    -1.38778e-17     0.167832
-                           grp_benefit_cost_ratios__ratio         1.38778e-17    -1.38778e-17      0.25034
-                        sector_cluster_Climate_adaptation         1.38778e-17     1.38778e-17    0.0223676
-                               llm_features_present_ratio         1.38778e-17     1.38778e-17     0.060869
-                                  sector_clusters_missing         1.38778e-17    -1.38778e-17     0.428849
-                                               region_EAP         1.38778e-17    -1.38778e-17     0.422245
+                                               region_SAS         2.08167e-17     2.08167e-17     0.307023
+                                                rep_org_2         1.38778e-17    -1.38778e-17     0.167832
+                                             umap_missing         1.38778e-17     1.38778e-17     0.312824
+                       grp_water_connections__connections         1.38778e-17    -1.38778e-17      0.31091
+                    grp_financial_rate_of_return__percent         1.38778e-17    -1.38778e-17     0.417297
+                                       gdp_percap_missing         1.38778e-17    -1.38778e-17     0.205712
+                                               region_ECA         1.38778e-17    -1.38778e-17     0.345917
+                                  sector_clusters_missing         1.38778e-17     1.38778e-17     0.428849
                                                region_AFW         1.38778e-17     1.38778e-17     0.307023
-                                           activity_scope         6.93889e-18     6.93889e-18      1.25153
-                                          finance_is_loan         6.93889e-18     6.93889e-18     0.423211
-                                                rep_org_2         6.93889e-18    -6.93889e-18     0.167832
-                                               region_LAC         6.93889e-18     6.93889e-18      0.37387
-                                             umap_missing         6.93889e-18    -6.93889e-18     0.312824
-                              planned_expenditure_missing         6.93889e-18    -6.93889e-18    0.0675219
-                              grp_generation_capacity__mw         6.93889e-18    -6.93889e-18      0.25034
-                                       gdp_percap_missing         6.93889e-18     6.93889e-18     0.205712
+                                               region_EAP         1.38778e-17    -1.38778e-17     0.422245
+                                 planned_duration_missing         1.38778e-17    -1.38778e-17    0.0390434
+                               feature_completeness_ratio         1.38778e-17     1.38778e-17     0.060869
+                 grp_co2_emission_reductions__tonnes_co2e         6.93889e-18    -6.93889e-18     0.233783
                                                 rep_org_0         6.93889e-18    -6.93889e-18    0.0390434
-                                                rep_org_1         6.93889e-18     6.93889e-18     0.163484
-                               llm_features_missing_count         6.93889e-18     6.93889e-18     0.426083
-                                               region_AFE                   0               0     0.247681
-                                              region_MENA                   0               0     0.247681
-                                               region_ECA                   0               0     0.345917
-                                               region_SAS                   0               0     0.307023
-                               feature_completeness_ratio                   0               0     0.060869
+                                          finance_is_loan         6.93889e-18    -6.93889e-18     0.423211
+                                               region_AFE         6.93889e-18    -6.93889e-18     0.247681
+                              planned_expenditure_missing         6.93889e-18    -6.93889e-18    0.0675219
+                           grp_benefit_cost_ratios__ratio         6.93889e-18     6.93889e-18      0.25034
+                                              region_MENA         6.93889e-18     6.93889e-18     0.247681
+                               llm_features_present_ratio         6.93889e-18    -6.93889e-18     0.060869
+                        sector_cluster_Climate_adaptation         6.93889e-18    -6.93889e-18    0.0223676
+                                             cpia_missing         6.93889e-18    -6.93889e-18      0.49945
+                                           integratedness                   0               0      3.11706
+                                               region_LAC                   0               0      0.37387
+                                                rep_org_1                   0               0     0.163484
+                                           activity_scope                   0               0      1.25153
+                               llm_features_missing_count                   0               0     0.426083
                                           wgi_any_missing                   0               0     0.202296
-                                 planned_duration_missing                   0               0    0.0390434
+        grp_co2_emission_reductions__tonnes_co2e_per_year                   0               0     0.167832
                      grp_economic_rate_of_return__percent                   0               0     0.497525
-                       grp_water_connections__connections                   0               0      0.31091
+                              grp_generation_capacity__mw                   0               0      0.25034
 
 ====================================================================================================
 raw  out_raw_benefit_cost_ratios__ratio
@@ -8260,54 +8260,54 @@ raw  out_raw_benefit_cost_ratios__ratio
                                  expenditure_per_year_log         0.000317639     0.000317639      1.06746
                                                   targets         0.000273342    -0.000273342       13.421
                                   log_planned_expenditure         0.000118451     0.000118451      1.01671
-                                                  context         1.11022e-16     1.11022e-16      15.8806
-                                               region_SAS         8.32667e-17    -8.32667e-17     0.355139
-                                  implementer_performance         5.55112e-17    -5.55112e-17      5.96626
-                                           activity_scope         5.55112e-17    -5.55112e-17      1.44244
-                                              region_MENA         5.55112e-17     5.55112e-17     0.216335
-                                               region_AFE         5.55112e-17    -5.55112e-17     0.216335
-                                                rep_org_0         5.55112e-17     5.55112e-17        0.127
-                                               gdp_percap         5.55112e-17    -5.55112e-17     0.944356
-                                               region_ECA         5.55112e-17     5.55112e-17     0.319058
                                                region_EAP         5.55112e-17     5.55112e-17     0.441142
-                                                  umap3_y         5.55112e-17     5.55112e-17      1.07142
-                                                  umap3_x         5.55112e-17     5.55112e-17       1.9472
-                                          finance_is_loan         5.55112e-17    -5.55112e-17     0.477134
-                                               cpia_score         5.55112e-17    -5.55112e-17     0.266264
-                                                    risks         5.55112e-17     5.55112e-17      19.7492
-                                           integratedness         5.55112e-17    -5.55112e-17      4.33585
-                                       gdp_percap_missing         5.55112e-17    -5.55112e-17     0.216335
-                              planned_expenditure_missing         5.55112e-17    -5.55112e-17        0.127
-                    sector_cluster_Urban_flood_protection         5.55112e-17    -5.55112e-17     0.245658
-         sector_cluster_Land_acquisition_and_resettlement         5.55112e-17    -5.55112e-17     0.159048
-                             sector_cluster_Contingencies         5.55112e-17    -5.55112e-17    0.0270975
-               sector_cluster_reduced_PM2.5_air_pollution         5.55112e-17     5.55112e-17     0.119557
-                                                  umap3_z         5.55112e-17     5.55112e-17        1.095
-                  sector_cluster_Green_growth_initiatives         5.55112e-17     5.55112e-17   0.00873085
-                                             cpia_missing         5.55112e-17     5.55112e-17     0.497482
-                         sector_cluster_Financing_charges         5.55112e-17    -5.55112e-17    0.0146561
-  sector_cluster_more_people_with_drinking_water_services         5.55112e-17    -5.55112e-17     0.274922
+                                               region_SAS         5.55112e-17     5.55112e-17     0.355139
+             sector_cluster_increased_managed_forest_land         5.55112e-17     5.55112e-17     0.152487
+         sector_cluster_Improved_transport_infrastructure         5.55112e-17    -5.55112e-17     0.222004
+                    sector_cluster_Urban_flood_protection         5.55112e-17     5.55112e-17     0.245658
                                              umap_missing         5.55112e-17     5.55112e-17     0.398304
-                                                  finance                   0               0      8.66445
-                                               complexity                   0               0       18.231
-                                                rep_org_2                   0               0     0.178127
-                                                rep_org_1                   0               0        0.127
-                                               region_LAC                   0               0     0.319058
+                                          sector_distance         5.55112e-17     5.55112e-17    0.0415329
+                                         country_distance         5.55112e-17     5.55112e-17    0.0336744
+                  sector_cluster_Road_safety_improvements         5.55112e-17    -5.55112e-17     0.201265
+                 sector_cluster_increased_food_production         5.55112e-17    -5.55112e-17     0.213898
+                                                  umap3_y         5.55112e-17    -5.55112e-17      1.07142
+                                                  umap3_x         5.55112e-17     5.55112e-17       1.9472
+                                          finance_is_loan         5.55112e-17     5.55112e-17     0.477134
+                                               gdp_percap         5.55112e-17    -5.55112e-17     0.944356
+                                                  finance         5.55112e-17     5.55112e-17      8.66445
+                                               region_LAC         5.55112e-17    -5.55112e-17     0.319058
+                                          wgi_any_missing         5.55112e-17     5.55112e-17     0.216335
+                                               region_ECA                   0               0     0.319058
+                                              region_MENA                   0               0     0.216335
                                                region_AFW                   0               0     0.337972
+                                                rep_org_2                   0               0     0.178127
+                                           activity_scope                   0               0      1.44244
+                                               region_AFE                   0               0     0.216335
+                                                rep_org_1                   0               0        0.127
+                                               cpia_score                   0               0     0.266264
+                                                  context                   0               0      15.8806
+                                                    risks                   0               0      19.7492
+                                           integratedness                   0               0      4.33585
+                                  implementer_performance                   0               0      5.96626
+                                               complexity                   0               0       18.231
+                                                rep_org_0                   0               0        0.127
+                  sector_cluster_Green_growth_initiatives                   0               0   0.00873085
+  sector_cluster_more_people_with_drinking_water_services                   0               0     0.274922
                         sector_cluster_Project_Management                   0               0    0.0455351
-                        sector_cluster_Climate_adaptation                   0               0    0.0323273
-sector_cluster_Capacity_Building_and_Technical_Assistance                   0               0    0.0631391
-             sector_cluster_increased_managed_forest_land                   0               0     0.152487
-                  sector_cluster_Road_safety_improvements                   0               0     0.201265
-         sector_cluster_Improved_transport_infrastructure                   0               0     0.222004
-                 sector_cluster_increased_food_production                   0               0     0.213898
                      sector_cluster_reduced_CO2_emissions                   0               0     0.235274
            sector_cluster_Institutional_capacity_building                   0               0    0.0621096
-                                 governance_missing_count                   0               0      1.30502
+                        sector_cluster_Climate_adaptation                   0               0    0.0323273
+               sector_cluster_reduced_PM2.5_air_pollution                   0               0     0.119557
+sector_cluster_Capacity_Building_and_Technical_Assistance                   0               0    0.0631391
+                             sector_cluster_Contingencies                   0               0    0.0270975
+                                                  umap3_z                   0               0        1.095
+                              planned_expenditure_missing                   0               0        0.127
                                   sector_clusters_missing                   0               0     0.449749
-                                         country_distance                   0               0    0.0336744
-                                          wgi_any_missing                   0               0     0.216335
-                                          sector_distance                   0               0    0.0415329
+                                       gdp_percap_missing                   0               0     0.216335
+                                 governance_missing_count                   0               0      1.30502
+                         sector_cluster_Financing_charges                   0               0    0.0146561
+         sector_cluster_Land_acquisition_and_resettlement                   0               0     0.159048
+                                             cpia_missing                   0               0     0.497482
 
 ====================================================================================================
 raw  out_raw_economic_rate_of_return__percent
@@ -8345,8 +8345,8 @@ sector_cluster_Capacity_Building_and_Technical_Assistance            0.811968   
                              sector_cluster_Contingencies            0.225362       -0.225362     0.067168
                                                   targets            0.211617       -0.211617      12.1338
                                               region_MENA            0.209969       -0.209969     0.213994
-                                                rep_org_1            0.207192       -0.207192     0.149221
                                                 rep_org_2            0.207192        0.207192     0.149221
+                                                rep_org_1            0.207192       -0.207192     0.149221
                                            activity_scope            0.176861       -0.176861      1.30086
                                                   finance            0.174958       -0.174958      7.97318
                                   implementer_performance            0.158385       -0.158385      8.50505
@@ -8819,37 +8819,37 @@ sector_cluster_Capacity_Building_and_Technical_Assistance           0.0228445   
              sector_cluster_increased_managed_forest_land         0.000793116    -0.000793116     0.151691
                sector_cluster_reduced_PM2.5_air_pollution         0.000203536     0.000203536    0.0968066
                  sector_cluster_increased_food_production         0.000170125    -0.000170125     0.201583
-                                             cpia_missing         2.08167e-17    -2.08167e-17      0.49945
-                                           integratedness         1.38778e-17     1.38778e-17      3.11706
-                 grp_co2_emission_reductions__tonnes_co2e         1.38778e-17     1.38778e-17     0.233783
-                    grp_financial_rate_of_return__percent         1.38778e-17     1.38778e-17     0.417297
-        grp_co2_emission_reductions__tonnes_co2e_per_year         1.38778e-17    -1.38778e-17     0.167832
-                           grp_benefit_cost_ratios__ratio         1.38778e-17    -1.38778e-17      0.25034
-                        sector_cluster_Climate_adaptation         1.38778e-17     1.38778e-17    0.0223676
-                               llm_features_present_ratio         1.38778e-17     1.38778e-17     0.060869
-                                  sector_clusters_missing         1.38778e-17    -1.38778e-17     0.428849
-                                               region_EAP         1.38778e-17    -1.38778e-17     0.422245
+                                               region_SAS         2.08167e-17     2.08167e-17     0.307023
+                                                rep_org_2         1.38778e-17    -1.38778e-17     0.167832
+                                             umap_missing         1.38778e-17     1.38778e-17     0.312824
+                       grp_water_connections__connections         1.38778e-17    -1.38778e-17      0.31091
+                    grp_financial_rate_of_return__percent         1.38778e-17    -1.38778e-17     0.417297
+                                       gdp_percap_missing         1.38778e-17    -1.38778e-17     0.205712
+                                               region_ECA         1.38778e-17    -1.38778e-17     0.345917
+                                  sector_clusters_missing         1.38778e-17     1.38778e-17     0.428849
                                                region_AFW         1.38778e-17     1.38778e-17     0.307023
-                                           activity_scope         6.93889e-18     6.93889e-18      1.25153
-                                          finance_is_loan         6.93889e-18     6.93889e-18     0.423211
-                                                rep_org_2         6.93889e-18    -6.93889e-18     0.167832
-                                               region_LAC         6.93889e-18     6.93889e-18      0.37387
-                                             umap_missing         6.93889e-18    -6.93889e-18     0.312824
-                              planned_expenditure_missing         6.93889e-18    -6.93889e-18    0.0675219
-                              grp_generation_capacity__mw         6.93889e-18    -6.93889e-18      0.25034
-                                       gdp_percap_missing         6.93889e-18     6.93889e-18     0.205712
+                                               region_EAP         1.38778e-17    -1.38778e-17     0.422245
+                                 planned_duration_missing         1.38778e-17    -1.38778e-17    0.0390434
+                               feature_completeness_ratio         1.38778e-17     1.38778e-17     0.060869
+                 grp_co2_emission_reductions__tonnes_co2e         6.93889e-18    -6.93889e-18     0.233783
                                                 rep_org_0         6.93889e-18    -6.93889e-18    0.0390434
-                                                rep_org_1         6.93889e-18     6.93889e-18     0.163484
-                               llm_features_missing_count         6.93889e-18     6.93889e-18     0.426083
-                                               region_AFE                   0               0     0.247681
-                                              region_MENA                   0               0     0.247681
-                                               region_ECA                   0               0     0.345917
-                                               region_SAS                   0               0     0.307023
-                               feature_completeness_ratio                   0               0     0.060869
+                                          finance_is_loan         6.93889e-18    -6.93889e-18     0.423211
+                                               region_AFE         6.93889e-18    -6.93889e-18     0.247681
+                              planned_expenditure_missing         6.93889e-18    -6.93889e-18    0.0675219
+                           grp_benefit_cost_ratios__ratio         6.93889e-18     6.93889e-18      0.25034
+                                              region_MENA         6.93889e-18     6.93889e-18     0.247681
+                               llm_features_present_ratio         6.93889e-18    -6.93889e-18     0.060869
+                        sector_cluster_Climate_adaptation         6.93889e-18    -6.93889e-18    0.0223676
+                                             cpia_missing         6.93889e-18    -6.93889e-18      0.49945
+                                           integratedness                   0               0      3.11706
+                                               region_LAC                   0               0      0.37387
+                                                rep_org_1                   0               0     0.163484
+                                           activity_scope                   0               0      1.25153
+                               llm_features_missing_count                   0               0     0.426083
                                           wgi_any_missing                   0               0     0.202296
-                                 planned_duration_missing                   0               0    0.0390434
+        grp_co2_emission_reductions__tonnes_co2e_per_year                   0               0     0.167832
                      grp_economic_rate_of_return__percent                   0               0     0.497525
-                       grp_water_connections__connections                   0               0      0.31091
+                              grp_generation_capacity__mw                   0               0      0.25034
 
 ====================================================================================================
 raw  out_raw_benefit_cost_ratios__ratio
@@ -8861,54 +8861,54 @@ raw  out_raw_benefit_cost_ratios__ratio
                                  expenditure_per_year_log         0.000317639     0.000317639      1.06746
                                                   targets         0.000273342    -0.000273342       13.421
                                   log_planned_expenditure         0.000118451     0.000118451      1.01671
-                                                  context         1.11022e-16     1.11022e-16      15.8806
-                                               region_SAS         8.32667e-17    -8.32667e-17     0.355139
-                                  implementer_performance         5.55112e-17    -5.55112e-17      5.96626
-                                           activity_scope         5.55112e-17    -5.55112e-17      1.44244
-                                              region_MENA         5.55112e-17     5.55112e-17     0.216335
-                                               region_AFE         5.55112e-17    -5.55112e-17     0.216335
-                                                rep_org_0         5.55112e-17     5.55112e-17        0.127
-                                               gdp_percap         5.55112e-17    -5.55112e-17     0.944356
-                                               region_ECA         5.55112e-17     5.55112e-17     0.319058
                                                region_EAP         5.55112e-17     5.55112e-17     0.441142
-                                                  umap3_y         5.55112e-17     5.55112e-17      1.07142
-                                                  umap3_x         5.55112e-17     5.55112e-17       1.9472
-                                          finance_is_loan         5.55112e-17    -5.55112e-17     0.477134
-                                               cpia_score         5.55112e-17    -5.55112e-17     0.266264
-                                                    risks         5.55112e-17     5.55112e-17      19.7492
-                                           integratedness         5.55112e-17    -5.55112e-17      4.33585
-                                       gdp_percap_missing         5.55112e-17    -5.55112e-17     0.216335
-                              planned_expenditure_missing         5.55112e-17    -5.55112e-17        0.127
-                    sector_cluster_Urban_flood_protection         5.55112e-17    -5.55112e-17     0.245658
-         sector_cluster_Land_acquisition_and_resettlement         5.55112e-17    -5.55112e-17     0.159048
-                             sector_cluster_Contingencies         5.55112e-17    -5.55112e-17    0.0270975
-               sector_cluster_reduced_PM2.5_air_pollution         5.55112e-17     5.55112e-17     0.119557
-                                                  umap3_z         5.55112e-17     5.55112e-17        1.095
-                  sector_cluster_Green_growth_initiatives         5.55112e-17     5.55112e-17   0.00873085
-                                             cpia_missing         5.55112e-17     5.55112e-17     0.497482
-                         sector_cluster_Financing_charges         5.55112e-17    -5.55112e-17    0.0146561
-  sector_cluster_more_people_with_drinking_water_services         5.55112e-17    -5.55112e-17     0.274922
+                                               region_SAS         5.55112e-17     5.55112e-17     0.355139
+             sector_cluster_increased_managed_forest_land         5.55112e-17     5.55112e-17     0.152487
+         sector_cluster_Improved_transport_infrastructure         5.55112e-17    -5.55112e-17     0.222004
+                    sector_cluster_Urban_flood_protection         5.55112e-17     5.55112e-17     0.245658
                                              umap_missing         5.55112e-17     5.55112e-17     0.398304
-                                                  finance                   0               0      8.66445
-                                               complexity                   0               0       18.231
-                                                rep_org_2                   0               0     0.178127
-                                                rep_org_1                   0               0        0.127
-                                               region_LAC                   0               0     0.319058
+                                          sector_distance         5.55112e-17     5.55112e-17    0.0415329
+                                         country_distance         5.55112e-17     5.55112e-17    0.0336744
+                  sector_cluster_Road_safety_improvements         5.55112e-17    -5.55112e-17     0.201265
+                 sector_cluster_increased_food_production         5.55112e-17    -5.55112e-17     0.213898
+                                                  umap3_y         5.55112e-17    -5.55112e-17      1.07142
+                                                  umap3_x         5.55112e-17     5.55112e-17       1.9472
+                                          finance_is_loan         5.55112e-17     5.55112e-17     0.477134
+                                               gdp_percap         5.55112e-17    -5.55112e-17     0.944356
+                                                  finance         5.55112e-17     5.55112e-17      8.66445
+                                               region_LAC         5.55112e-17    -5.55112e-17     0.319058
+                                          wgi_any_missing         5.55112e-17     5.55112e-17     0.216335
+                                               region_ECA                   0               0     0.319058
+                                              region_MENA                   0               0     0.216335
                                                region_AFW                   0               0     0.337972
+                                                rep_org_2                   0               0     0.178127
+                                           activity_scope                   0               0      1.44244
+                                               region_AFE                   0               0     0.216335
+                                                rep_org_1                   0               0        0.127
+                                               cpia_score                   0               0     0.266264
+                                                  context                   0               0      15.8806
+                                                    risks                   0               0      19.7492
+                                           integratedness                   0               0      4.33585
+                                  implementer_performance                   0               0      5.96626
+                                               complexity                   0               0       18.231
+                                                rep_org_0                   0               0        0.127
+                  sector_cluster_Green_growth_initiatives                   0               0   0.00873085
+  sector_cluster_more_people_with_drinking_water_services                   0               0     0.274922
                         sector_cluster_Project_Management                   0               0    0.0455351
-                        sector_cluster_Climate_adaptation                   0               0    0.0323273
-sector_cluster_Capacity_Building_and_Technical_Assistance                   0               0    0.0631391
-             sector_cluster_increased_managed_forest_land                   0               0     0.152487
-                  sector_cluster_Road_safety_improvements                   0               0     0.201265
-         sector_cluster_Improved_transport_infrastructure                   0               0     0.222004
-                 sector_cluster_increased_food_production                   0               0     0.213898
                      sector_cluster_reduced_CO2_emissions                   0               0     0.235274
            sector_cluster_Institutional_capacity_building                   0               0    0.0621096
-                                 governance_missing_count                   0               0      1.30502
+                        sector_cluster_Climate_adaptation                   0               0    0.0323273
+               sector_cluster_reduced_PM2.5_air_pollution                   0               0     0.119557
+sector_cluster_Capacity_Building_and_Technical_Assistance                   0               0    0.0631391
+                             sector_cluster_Contingencies                   0               0    0.0270975
+                                                  umap3_z                   0               0        1.095
+                              planned_expenditure_missing                   0               0        0.127
                                   sector_clusters_missing                   0               0     0.449749
-                                         country_distance                   0               0    0.0336744
-                                          wgi_any_missing                   0               0     0.216335
-                                          sector_distance                   0               0    0.0415329
+                                       gdp_percap_missing                   0               0     0.216335
+                                 governance_missing_count                   0               0      1.30502
+                         sector_cluster_Financing_charges                   0               0    0.0146561
+         sector_cluster_Land_acquisition_and_resettlement                   0               0     0.159048
+                                             cpia_missing                   0               0     0.497482
 
 ====================================================================================================
 raw  out_raw_economic_rate_of_return__percent
@@ -8946,8 +8946,8 @@ sector_cluster_Capacity_Building_and_Technical_Assistance            0.811968   
                              sector_cluster_Contingencies            0.225362       -0.225362     0.067168
                                                   targets            0.211617       -0.211617      12.1338
                                               region_MENA            0.209969       -0.209969     0.213994
-                                                rep_org_1            0.207192       -0.207192     0.149221
                                                 rep_org_2            0.207192        0.207192     0.149221
+                                                rep_org_1            0.207192       -0.207192     0.149221
                                            activity_scope            0.176861       -0.176861      1.30086
                                                   finance            0.174958       -0.174958      7.97318
                                   implementer_performance            0.158385       -0.158385      8.50505
@@ -9169,37 +9169,37 @@ dpu  out_dpu_water_connections__connections
                                                   umap3_z          0.00173677     -0.00173677     0.822022
                                                complexity           0.0010871       0.0010871      17.4064
                                                   targets         0.000375781     0.000375781       12.393
-                                               region_AFW         6.66134e-16    -6.66134e-16     0.277836
-                                                  finance         4.44089e-16     4.44089e-16        9.398
+                                          wgi_any_missing         6.66134e-16     6.66134e-16     0.102062
+                                  sector_clusters_missing         4.44089e-16    -4.44089e-16      0.42907
+                                               region_AFE         4.44089e-16     4.44089e-16     0.261365
                                            integratedness         4.44089e-16    -4.44089e-16      3.18818
-                                             cpia_missing         4.44089e-16    -4.44089e-16      0.48384
-                                               region_EAP         4.44089e-16     4.44089e-16     0.343964
-                                              region_MENA         4.44089e-16     4.44089e-16     0.243332
-                                           activity_scope         4.44089e-16     4.44089e-16      1.23077
-                                  implementer_performance         4.44089e-16    -4.44089e-16      10.3776
-                             sector_cluster_Contingencies         4.44089e-16    -4.44089e-16    0.0805151
+                  sector_cluster_Green_growth_initiatives         4.44089e-16     4.44089e-16    0.0150134
+           sector_cluster_Institutional_capacity_building         4.44089e-16     4.44089e-16    0.0639871
+             sector_cluster_increased_managed_forest_land         4.44089e-16    -4.44089e-16   0.00830197
                  sector_cluster_increased_food_production         4.44089e-16     4.44089e-16     0.105503
-               sector_cluster_reduced_PM2.5_air_pollution         4.44089e-16    -4.44089e-16    0.0408396
-                                  sector_clusters_missing         4.44089e-16     4.44089e-16      0.42907
-                  sector_cluster_Green_growth_initiatives         2.22045e-16     2.22045e-16    0.0150134
-                                               region_ECA                   0               0     0.332455
-                                               region_AFE                   0               0     0.261365
-                                          finance_is_loan                   0               0      0.30708
+                                  implementer_performance         4.44089e-16     4.44089e-16      10.3776
                                                region_LAC                   0               0      0.42907
+                                               region_ECA                   0               0     0.332455
+                                               region_EAP                   0               0     0.343964
+                                               region_AFW                   0               0     0.277836
+                                          finance_is_loan                   0               0      0.30708
+                                           activity_scope                   0               0      1.23077
+                                                  finance                   0               0        9.398
+                                              region_MENA                   0               0     0.243332
                      sector_cluster_reduced_CO2_emissions                   0               0    0.0845479
-           sector_cluster_Institutional_capacity_building                   0               0    0.0639871
-             sector_cluster_increased_managed_forest_land                   0               0   0.00830197
-         sector_cluster_Improved_transport_infrastructure                   0               0     0.233396
 sector_cluster_Capacity_Building_and_Technical_Assistance                   0               0     0.047741
+               sector_cluster_reduced_PM2.5_air_pollution                   0               0    0.0408396
+         sector_cluster_Improved_transport_infrastructure                   0               0     0.233396
                                                region_SAS                   0               0     0.374634
                   sector_cluster_Road_safety_improvements                   0               0    0.0828499
+                             sector_cluster_Contingencies                   0               0    0.0805151
                         sector_cluster_Project_Management                   0               0     0.051248
+                                       gdp_percap_missing                   0               0     0.102062
                               planned_expenditure_missing                   0               0     0.143576
-                    sector_cluster_Urban_flood_protection                   0               0     0.112056
                          sector_cluster_Financing_charges                   0               0    0.0141078
          sector_cluster_Land_acquisition_and_resettlement                   0               0    0.0396524
-                                       gdp_percap_missing                   0               0     0.102062
-                                          wgi_any_missing                   0               0     0.102062
+                    sector_cluster_Urban_flood_protection                   0               0     0.112056
+                                             cpia_missing                   0               0      0.48384
                                              umap_missing                   0               0     0.143576
 
 
