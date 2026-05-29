@@ -64,7 +64,10 @@ def permute_columns_within_activity(
     """Within each activity row, randomly permute the values across `cols`.
 
     Preserves per-activity multiset of values; breaks per-column identity.
-    Null-distribution check for per-column heatmap signal.
+    Useful when the question is "does the column LABEL matter" given a row
+    of multiple values (e.g. 5 env_category indicators). Useless when `cols`
+    has length <=2 -- a 2-col within-row shuffle is just a coin-flip swap and
+    keeps the joint X distribution per activity nearly intact.
     """
     rng = np.random.default_rng(seed)
     arr = data[cols].to_numpy(copy=True)
@@ -72,6 +75,25 @@ def permute_columns_within_activity(
         rng.shuffle(arr[i])
     data = data.copy()
     data[cols] = arr
+    return data
+
+
+def shuffle_rows_across_activities(
+    data: pd.DataFrame, cols: list[str], seed: int
+) -> pd.DataFrame:
+    """Permute `cols` across activities as a single block.
+
+    Each row's block of `cols` is reassigned to a random other row. Preserves
+    the joint marginal distribution of X (so e.g. region one-hots still sum
+    to 1, the (sector_distance, country_distance) joint is intact) but breaks
+    every X-Y link. This is the honest null for "does X carry any signal
+    about Y": any non-zero correlation under this shuffle is sampling noise.
+    """
+    rng = np.random.default_rng(seed)
+    n = len(data)
+    perm = rng.permutation(n)
+    data = data.copy()
+    data[cols] = data[cols].to_numpy()[perm]
     return data
 
 
@@ -149,6 +171,7 @@ MISC_COLS = [
     "planned_duration",
     "log_planned_expenditure",
 ]
+MISC_INTERACTION_COL = "complexity_x_duration"
 
 TAILORING_DISPLAY: dict[str, str] = {
     "sector_distance": "Sector distance",
@@ -168,6 +191,7 @@ MISC_DISPLAY: dict[str, str] = {
     "activity_scope": "Activity scope",
     "planned_duration": "Planned duration",
     "log_planned_expenditure": "Log planned expenditure",
+    "complexity_x_duration": "Difficulty x duration",
 }
 
 LOG_EXPENDITURE_EXTRA_DROP = {
@@ -194,8 +218,8 @@ class VariableSet:
     display_col       : (col_name) -> str  display label for heatmap column
     excluded_controls : (data, feat_cols, x_col) -> set[str] feat_cols to drop
                         from partial-correlation controls for X column x_col
-    permute           : (data, keep_tags, seed) -> permuted data for null check
-    permute_axis_label: short token for plot title in --permute mode
+    permute           : (data, keep_tags, seed) -> within-activity shuffle of X cols
+    permute_axis_label: short token for plot title in null modes
     partial_drop_note : short description of what is dropped from controls
     """
 
@@ -267,7 +291,18 @@ def _build_X_misc(data: pd.DataFrame, multi_df: pd.DataFrame) -> pd.DataFrame:
     missing = [c for c in MISC_COLS if c not in data.columns]
     if missing:
         print(f"  WARNING: {len(missing)} misc cols not in data: {missing}")
-    return data[cols].apply(pd.to_numeric, errors="coerce")
+    X = data[cols].apply(pd.to_numeric, errors="coerce")
+    if "complexity" in data.columns and "planned_duration" in data.columns:
+        difficulty = 100.0 - pd.to_numeric(data["complexity"], errors="coerce")
+        X[MISC_INTERACTION_COL] = (
+            difficulty * pd.to_numeric(data["planned_duration"], errors="coerce")
+        )
+    else:
+        print(
+            "  WARNING: cannot build complexity_x_duration "
+            "(missing complexity or planned_duration)"
+        )
+    return X
 
 
 def _display_tailoring(col: str) -> str:
@@ -338,6 +373,14 @@ def _permute_misc(
 ) -> pd.DataFrame:
     cols = [c for c in MISC_COLS if c in data.columns]
     return permute_columns_within_activity(data, cols, seed=seed)
+
+
+def shuffle_X_across_activities(X: pd.DataFrame, seed: int) -> pd.DataFrame:
+    """Across-activity row shuffle of X. Used after build_X so the logic is
+    set-independent: X's joint marginal is preserved; X-Y link broken."""
+    rng = np.random.default_rng(seed)
+    perm = rng.permutation(len(X))
+    return pd.DataFrame(X.to_numpy()[perm], index=X.index, columns=X.columns)
 
 
 VARIABLE_SETS: dict[str, VariableSet] = {
@@ -578,24 +621,36 @@ def apply_direction_flip_and_rename(
 # ---------------------------------------------------------------------------
 
 
-def _stem(base: str, set_name: str, permute: bool) -> str:
+def _stem(
+    base: str, set_name: str, null_mode: str = "none", bmz_only: bool = False
+) -> str:
     parts = [base, set_name]
-    if permute:
+    if bmz_only:
+        parts.append("bmz")
+    if null_mode == "within":
         parts.append("permuted")
+    elif null_mode == "across":
+        parts.append("shuffled")
     return "_".join(parts)
 
 
-def process_variable_set(
+def compute_corr_matrices(
     vs: VariableSet,
     base_data: pd.DataFrame,
     multi_df: pd.DataFrame,
     keep_tags: list[str],
-    permute: bool,
+    null_mode: str,
     seed: int,
-) -> None:
-    print(f"\n=== Variable set: {vs.label} (suffix={vs.name}) ===")
+    verbose: bool = False,
+) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame, pd.DataFrame, dict[str, list[str]]]:
+    """Raw + partial correlation matrices for a variable set under null_mode.
 
-    data = vs.permute(base_data, keep_tags, seed) if permute else base_data
+    Returns (M_raw, M_par, Y, X, controls_per_col). Both M matrices have
+    rows = keep_tags + ['overall_rating'] in ORIGINAL sign (not sign-flipped).
+    For null_mode == 'within', vs.permute is applied to base_data; for
+    'across', X is row-shuffled across activities after build_X.
+    """
+    data = vs.permute(base_data, keep_tags, seed) if null_mode == "within" else base_data
 
     row_labels = keep_tags + ["overall_rating"]
     Y = pd.DataFrame(index=data.index)
@@ -604,15 +659,11 @@ def process_variable_set(
     Y["overall_rating"] = data["rating"].astype(float)
 
     X = vs.build_X(data, multi_df)
-    print(f"  Y shape: {Y.shape}, X shape: {X.shape}")
+    if null_mode == "across":
+        X = shuffle_X_across_activities(X, seed=seed)
+    if verbose:
+        print(f"  Y shape: {Y.shape}, X shape: {X.shape}")
 
-    title_extra = (
-        f" [{vs.permute_axis_label} PERMUTED within activity -- null check]"
-        if permute
-        else ""
-    )
-
-    # --- Raw correlation ---
     M_raw = pd.DataFrame(index=row_labels, columns=X.columns, dtype=float)
     for tag in row_labels:
         y = Y[tag].to_numpy(dtype=float)
@@ -620,19 +671,7 @@ def process_variable_set(
             x = X[c].to_numpy(dtype=float)
             M_raw.loc[tag, c] = pearson_corr_with_nans(y, x)
 
-    out_raw_png = REPO_ROOT / (_stem("corr_raw", vs.name, permute) + ".png")
-    out_raw_csv = REPO_ROOT / (_stem("corr_raw", vs.name, permute) + ".csv")
-    plot_heatmap(
-        apply_direction_flip_and_rename(M_raw, vs.display_col),
-        f"Raw correlation: tags / rating vs {vs.label}\n"
-        "(BAD-outcome rows sign-flipped; blue = good outcome, red = bad)"
-        f"{title_extra}",
-        out_raw_png,
-    )
-
-    # --- Partial correlation ---
     feat_cols_all = G.get_feature_cols(data)
-
     controls_per_col: dict[str, list[str]] = {}
     for c in X.columns:
         excluded = vs.excluded_controls(data, feat_cols_all, c)
@@ -642,28 +681,29 @@ def process_variable_set(
             if col not in excluded and col in data.columns
         ]
 
-    unique_drop_sets = {
-        frozenset(set(feat_cols_all) - set(controls_per_col[c])) for c in X.columns
-    }
-    if len(unique_drop_sets) == 1:
-        sample_c = next(iter(X.columns))
-        controls = controls_per_col[sample_c]
-        dropped = sorted(set(feat_cols_all) - set(controls))
-        print(f"  control features ({len(controls)} + start_year)")
-        print(f"  dropped from controls ({len(dropped)}): {dropped}")
-    else:
-        print("  per-column control exclusions:")
-        for c in X.columns:
-            controls = controls_per_col[c]
-            dropped = sorted(set(feat_cols_all) - set(controls))
-            print(
-                f"    [{c}] controls={len(controls)} + start_year; "
-                f"dropped ({len(dropped)}): {dropped}"
-            )
+    if verbose:
+        unique_drop_sets = {
+            frozenset(set(feat_cols_all) - set(controls_per_col[c])) for c in X.columns
+        }
+        if len(unique_drop_sets) == 1:
+            sample_c = next(iter(X.columns))
+            ctrl = controls_per_col[sample_c]
+            dropped = sorted(set(feat_cols_all) - set(ctrl))
+            print(f"  control features ({len(ctrl)} + start_year)")
+            print(f"  dropped from controls ({len(dropped)}): {dropped}")
+        else:
+            print("  per-column control exclusions:")
+            for c in X.columns:
+                ctrl = controls_per_col[c]
+                dropped = sorted(set(feat_cols_all) - set(ctrl))
+                print(
+                    f"    [{c}] controls={len(ctrl)} + start_year; "
+                    f"dropped ({len(dropped)}): {dropped}"
+                )
 
     Z_per_col: dict[str, np.ndarray] = {}
-    for c, controls in controls_per_col.items():
-        Z_df = data[controls].apply(pd.to_numeric, errors="coerce")
+    for c, ctrl in controls_per_col.items():
+        Z_df = data[ctrl].apply(pd.to_numeric, errors="coerce")
         Z_df["start_year"] = data["start_date"].dt.year.astype(float)
         Z_per_col[c] = Z_df.to_numpy(dtype=float)
 
@@ -674,12 +714,52 @@ def process_variable_set(
             x = X[c].to_numpy(dtype=float)
             M_par.loc[tag, c] = partial_corr(y, x, Z_per_col[c])
 
-    out_par_png = REPO_ROOT / (_stem("corr_partial", vs.name, permute) + ".png")
-    out_par_csv = REPO_ROOT / (_stem("corr_partial", vs.name, permute) + ".csv")
+    return M_raw, M_par, Y, X, controls_per_col
+
+
+def process_variable_set(
+    vs: VariableSet,
+    base_data: pd.DataFrame,
+    multi_df: pd.DataFrame,
+    keep_tags: list[str],
+    null_mode: str,
+    seed: int,
+    bmz_only: bool = False,
+) -> None:
+    print(f"\n=== Variable set: {vs.label} (suffix={vs.name}) ===")
+
+    M_raw, M_par, Y, X, controls_per_col = compute_corr_matrices(
+        vs, base_data, multi_df, keep_tags, null_mode, seed, verbose=True
+    )
+
+    if null_mode == "within":
+        title_extra = f" [{vs.permute_axis_label} PERMUTED within activity -- null check]"
+    elif null_mode == "across":
+        title_extra = f" [X SHUFFLED across activities -- null check]"
+    else:
+        title_extra = ""
+    if bmz_only:
+        title_extra = f" [BMZ-only, N={len(base_data)}]" + title_extra
+
+    out_raw_png = REPO_ROOT / (_stem("corr_raw", vs.name, null_mode, bmz_only) + ".png")
+    out_raw_csv = REPO_ROOT / (_stem("corr_raw", vs.name, null_mode, bmz_only) + ".csv")
+    plot_heatmap(
+        apply_direction_flip_and_rename(M_raw, vs.display_col),
+        f"Raw correlation: tags / rating vs {vs.label}\n"
+        "(BAD-outcome rows sign-flipped; blue = good outcome, red = bad)"
+        f"{title_extra}",
+        out_raw_png,
+    )
+
+    sample_c = next(iter(X.columns))
+    n_controls_title = len(controls_per_col[sample_c])
+
+    out_par_png = REPO_ROOT / (_stem("corr_partial", vs.name, null_mode, bmz_only) + ".png")
+    out_par_csv = REPO_ROOT / (_stem("corr_partial", vs.name, null_mode, bmz_only) + ".csv")
     plot_heatmap(
         apply_direction_flip_and_rename(M_par, vs.display_col),
         f"Partial correlation: tags / rating vs {vs.label}\n"
-        f"(controls = {len(controls)} features + start_year; {vs.partial_drop_note})\n"
+        f"(controls = {n_controls_title} features + start_year; {vs.partial_drop_note})\n"
         "BAD-outcome rows sign-flipped; blue = good outcome, red = bad"
         f"{title_extra}",
         out_par_png,
@@ -695,26 +775,75 @@ def process_variable_set(
 # ---------------------------------------------------------------------------
 
 
+BMZ_REPORTING_ORG = (
+    "Bundesministerium für wirtschaftliche Zusammenarbeit und Entwicklung (BMZ); "
+    "Federal Ministry for Economic Cooperation and Development (BMZ)"
+)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument(
         "--permute",
         action="store_true",
         help=(
-            "Within each activity, randomly permute values across the variable "
-            "set's column family (tags for env_category set; grades for grades "
-            "set). Output filenames get '_permuted' suffix. Used as a null "
-            "check that the per-column signal is real."
+            "Legacy alias for --null-mode within. Within each activity, "
+            "permute values across the variable set's column family. Output "
+            "filenames get '_permuted' suffix."
         ),
     )
-    parser.add_argument("--seed", type=int, default=42, help="Random seed for --permute.")
+    parser.add_argument(
+        "--shuffled",
+        action="store_true",
+        help=(
+            "Alias for --null-mode across. Row-shuffle X across activities "
+            "(preserves X joint marginal, breaks X-Y link). Output filenames "
+            "get '_shuffled' suffix."
+        ),
+    )
+    parser.add_argument(
+        "--null-mode",
+        choices=["none", "within", "across"],
+        default=None,
+        help=(
+            "Null-check mode. 'within' = within-activity shuffle of X cols "
+            "(legacy --permute; weak when X has <=2 columns). 'across' = "
+            "row-shuffle of X block across activities (preserves X joint "
+            "marginal, breaks X-Y link; honest null for any X). 'none' = "
+            "baseline (default)."
+        ),
+    )
+    parser.add_argument("--seed", type=int, default=42, help="Random seed for null modes.")
     parser.add_argument(
         "--var-set",
         choices=list(VARIABLE_SETS.keys()) + ["all"],
         default="all",
         help="Which variable set(s) to process (default: all).",
     )
+    parser.add_argument(
+        "--bmz-only",
+        action="store_true",
+        help=(
+            "Restrict the feature matrix to BMZ-reporting activities only. "
+            "Output filenames get '_bmz' suffix. ~256 activities -- per-tag "
+            "N is much smaller after applicability NaNs, so treat individual "
+            "p-values cautiously and look for sign agreement with full-set."
+        ),
+    )
     args = parser.parse_args()
+
+    if args.permute and args.shuffled:
+        parser.error("--permute and --shuffled are mutually exclusive")
+
+    if args.null_mode is None:
+        if args.permute:
+            null_mode = "within"
+        elif args.shuffled:
+            null_mode = "across"
+        else:
+            null_mode = "none"
+    else:
+        null_mode = args.null_mode
 
     sets_to_run = (
         list(VARIABLE_SETS.keys()) if args.var_set == "all" else [args.var_set]
@@ -723,6 +852,13 @@ def main() -> None:
     print("Building feature matrix via G_outcome_tag_train.build_feature_matrix() ...")
     base_data = G.build_feature_matrix()
     print(f"  feature matrix shape: {base_data.shape}")
+
+    if args.bmz_only:
+        if "reporting_orgs" not in base_data.columns:
+            raise RuntimeError("BMZ-only requested but 'reporting_orgs' not in feature matrix.")
+        mask = base_data["reporting_orgs"] == BMZ_REPORTING_ORG
+        print(f"  BMZ-only filter: {int(mask.sum())} / {len(base_data)} rows kept")
+        base_data = base_data.loc[mask].copy()
 
     print("Loading applied tags ...")
     tag_df, _ = G.load_applied_tags(G.APPLIED_TAGS)
@@ -745,12 +881,15 @@ def main() -> None:
     for c in multi_df.columns:
         print(f"    {c}: {int(multi_df[c].sum())} activities")
 
-    if "env_category" in sets_to_run and not args.permute:
+    if "env_category" in sets_to_run and null_mode == "none" and not args.bmz_only:
         plot_pie(single_map, REPO_ROOT / "pie_env_category.png")
 
     for set_key in sets_to_run:
         vs = VARIABLE_SETS[set_key]
-        process_variable_set(vs, base_data, multi_df, keep_tags, args.permute, args.seed)
+        process_variable_set(
+            vs, base_data, multi_df, keep_tags, null_mode, args.seed,
+            bmz_only=args.bmz_only,
+        )
 
 
 if __name__ == "__main__":
