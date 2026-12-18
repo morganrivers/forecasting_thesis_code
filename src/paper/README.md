@@ -22,9 +22,11 @@ python src/paper/label_reliability.py
 `tag_predictions_nolimits_test_first_extraction.csv` is the RF+ET test prediction file from `main`
 (commit 42c9e8f), which was trained on the first extraction of the labels.
 
-## Registered means over all 14 tags
+## Means over all 14 tags (descriptive)
 
-The confirmatory hypotheses average over all 14 forecast tags, chosen with `power_top_k.py`.
+The registered hypotheses average over the five tags with the highest historical ranking
+(`top_tags_summary_rerun_baserate_threshold.json`). The means over all 14 tags are descriptive,
+and `power_top_k.py` compares the power of both choices.
 
     cd src/pipeline
     python ../paper/paper_metrics.py --name rerun_all14 --threshold_rule base_rate --top 14
