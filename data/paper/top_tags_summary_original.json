@@ -1,7 +1,7 @@
 {
   "labels": "data/outcome_tags/applied_tags_BEFORE_RERUN.jsonl",
-  "preds": "/tmp/claude-0/s/224617216449/scratchpad/orig/tag_predictions_nolimits_test_original.csv",
-  "threshold": 0.5,
+  "preds": "data/paper/tag_predictions_nolimits_test_first_extraction.csv",
+  "threshold": "training base rate of each tag",
   "tags": [
     "tag_closing_date_extended",
     "tag_project_restructured",
@@ -26,23 +26,28 @@
     0.0064974696860738935,
     0.12021819790722649
   ],
-  "mean_kappa_rf": 0.28208337654024096,
+  "mean_kappa_rf": 0.30475282997840863,
   "mean_kappa_rf_ci": [
-    0.16228248926560954,
-    0.3661418744104989
+    0.16010396490834394,
+    0.35762145980191257
   ],
   "mean_kappa_rf_p": 0.0004997501249375312,
-  "mean_kappa_base": 0.18923364502778856,
+  "mean_kappa_base": 0.2565062029389843,
   "mean_kappa_base_ci": [
-    0.09258808810857197,
-    0.28670015887050015
+    0.09651966477200989,
+    0.33908769377423537
   ],
-  "mean_kappa_diff": 0.0928497315124524,
+  "mean_kappa_diff": 0.04824662703942434,
   "mean_kappa_diff_ci": [
-    0.0434364620922856,
-    0.11650024037531913
+    -0.02111401710299335,
+    0.1465674309877311
   ],
   "mean_bss_rf": 0.15995319094016608,
+  "mean_bss_rf_ci": [
+    0.10680463397014522,
+    0.2707944941749281
+  ],
+  "mean_bss_rf_boot_share_le_0": 0.0,
   "mean_bss_base": 0.12415803536128182,
   "n_test_groups": 16,
   "n_boot": 2000,

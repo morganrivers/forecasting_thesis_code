@@ -258,6 +258,8 @@ def main() -> None:
             conf_base=confusion_by_group(pidx.gid, len(pidx.uniq), yt, yhat_base),
             perm_wg=perm_wg,
             perm_k=perm_k,
+            se_rf=np.bincount(pidx.gid, (p_rf - yt) ** 2, len(pidx.uniq)),
+            se_ref=np.bincount(pidx.gid, (base_rate - yt) ** 2, len(pidx.uniq)),
         )
         rows.append(
             dict(
@@ -292,7 +294,7 @@ def main() -> None:
     # Mean over the chosen tags. Bootstrap: resample all test groups with replacement once per
     # replicate and apply the same group weights to every tag, which keeps the correlation between tags.
     all_groups = np.unique(group_all.to_numpy(str))
-    boot = {k: np.empty(args.n_boot) for k in ["wg_rf", "wg_base", "wg_diff", "k_rf", "k_base", "k_diff"]}
+    boot = {k: np.empty(args.n_boot) for k in ["wg_rf", "wg_base", "wg_diff", "k_rf", "k_base", "k_diff", "bss_rf"]}
     for b in range(args.n_boot):
         draw = pd.Series(rng.integers(0, len(all_groups), len(all_groups))).value_counts()
         w_all = pd.Series(0.0, index=all_groups)
@@ -305,7 +307,8 @@ def main() -> None:
             wb = d["pidx"].wgpr_from_counts(*d["wg_counts_base"], w)
             kr = kappa_from_conf((w[:, None] * d["conf_rf"]).sum(0))
             kb = kappa_from_conf((w[:, None] * d["conf_base"]).sum(0))
-            for k, v in zip(boot, [wr, wb, wr - wb, kr, kb, kr - kb]):
+            bss = 1 - (w * d["se_rf"]).sum() / max((w * d["se_ref"]).sum(), 1e-12)
+            for k, v in zip(boot, [wr, wb, wr - wb, kr, kb, kr - kb, bss]):
                 vals[k].append(v)
         for k in boot:
             boot[k][b] = np.nanmean(vals[k])
@@ -340,6 +343,8 @@ def main() -> None:
         mean_kappa_diff=float(mean_k - res.loc[chosen, "kappa_base"].mean()),
         mean_kappa_diff_ci=ci("k_diff"),
         mean_bss_rf=float(res.loc[chosen, "bss_rf"].mean()),
+        mean_bss_rf_ci=ci("bss_rf"),
+        mean_bss_rf_boot_share_le_0=float((boot["bss_rf"] <= 0).mean()),
         mean_bss_base=float(res.loc[chosen, "bss_base"].mean()),
         n_test_groups=int(len(all_groups)),
         n_boot=args.n_boot,
