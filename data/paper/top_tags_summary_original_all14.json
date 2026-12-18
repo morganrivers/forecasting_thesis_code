@@ -1,0 +1,65 @@
+{
+  "labels": "/home/user/forecasting_thesis_code/data/outcome_tags/applied_tags_BEFORE_RERUN.jsonl",
+  "preds": "/home/user/forecasting_thesis_code/data/paper/tag_predictions_nolimits_test_first_extraction.csv",
+  "threshold": "training base rate of each tag",
+  "tags": [
+    "tag_closing_date_extended",
+    "tag_project_restructured",
+    "tag_funds_cancelled_or_unutilized",
+    "tag_over_budget_success",
+    "tag_funds_reallocated",
+    "tag_targets_revised",
+    "tag_targets_met_or_exceeded_success",
+    "tag_capacity_building_delivered_success",
+    "tag_policy_regulatory_reforms_success_success",
+    "tag_high_disbursement",
+    "tag_improved_financial_performance",
+    "tag_high_beneficiary_satisfaction_or_reach_success",
+    "tag_private_sector_engagement_success",
+    "tag_gender_equitable_outcomes_success"
+  ],
+  "selected_by": "top 14 RF+ET within group pairwise ranking",
+  "mean_wgpr_rf": 0.6088637918309957,
+  "mean_wgpr_rf_ci": [
+    0.5836506341319516,
+    0.6402669997664004
+  ],
+  "mean_wgpr_rf_p": 0.0004997501249375312,
+  "mean_wgpr_base": 0.5399883947894542,
+  "mean_wgpr_base_ci": [
+    0.5128065897426419,
+    0.5655029245123098
+  ],
+  "mean_wgpr_diff": 0.06887539704154155,
+  "mean_wgpr_diff_ci": [
+    0.03618771944400422,
+    0.10810555246419644
+  ],
+  "mean_kappa_rf": 0.18200281673232266,
+  "mean_kappa_rf_ci": [
+    0.14648485264061334,
+    0.22197160550018855
+  ],
+  "mean_kappa_rf_p": 0.0004997501249375312,
+  "mean_kappa_base": 0.1294932792447826,
+  "mean_kappa_base_ci": [
+    0.07366298313617725,
+    0.16338684321343028
+  ],
+  "mean_kappa_diff": 0.05250953748754006,
+  "mean_kappa_diff_ci": [
+    0.010939438581529601,
+    0.12037522957347815
+  ],
+  "mean_bss_rf": 0.07221762549889894,
+  "mean_bss_rf_ci": [
+    0.04514695102696931,
+    0.1358240321288134
+  ],
+  "mean_bss_rf_boot_share_le_0": 0.0,
+  "mean_bss_base": 0.02877835726526638,
+  "n_test_groups": 16,
+  "n_boot": 2000,
+  "n_perm": 2000,
+  "seed": 0
+}

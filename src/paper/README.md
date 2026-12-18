@@ -21,3 +21,16 @@ python src/paper/label_reliability.py
 
 `tag_predictions_nolimits_test_first_extraction.csv` is the RF+ET test prediction file from `main`
 (commit 42c9e8f), which was trained on the first extraction of the labels.
+
+## Registered means over all 14 tags
+
+The confirmatory hypotheses average over all 14 forecast tags, chosen with `power_top_k.py`.
+
+    cd src/pipeline
+    python ../paper/paper_metrics.py --name rerun_all14 --threshold_rule base_rate --top 14
+    python ../paper/paper_metrics.py --name rerun_all14_threshold05 --threshold 0.5 --top 14
+    python ../paper/paper_metrics.py --name original_all14 --threshold_rule base_rate --top 14 \
+        --labels ../../data/outcome_tags/applied_tags_BEFORE_RERUN.jsonl \
+        --preds ../../data/paper/tag_predictions_nolimits_test_first_extraction.csv
+    cd ../..
+    python src/paper/power_top_k.py
