@@ -1,0 +1,51 @@
+{
+  "labels": "data/outcome_tags/applied_tags_BEFORE_RERUN.jsonl",
+  "preds": "/tmp/claude-0/s/224617216449/scratchpad/orig/tag_predictions_nolimits_test_original.csv",
+  "threshold": 0.5,
+  "tags": [
+    "tag_closing_date_extended",
+    "tag_project_restructured",
+    "tag_funds_cancelled_or_unutilized",
+    "tag_over_budget_success",
+    "tag_funds_reallocated"
+  ],
+  "selected_by": "top 5 RF+ET within group pairwise ranking",
+  "mean_wgpr_rf": 0.7000336308238213,
+  "mean_wgpr_rf_ci": [
+    0.6192017409471052,
+    0.7501870295934314
+  ],
+  "mean_wgpr_rf_p": 0.0004997501249375312,
+  "mean_wgpr_base": 0.6205333384391505,
+  "mean_wgpr_base_ci": [
+    0.5496930830424314,
+    0.6948379343758042
+  ],
+  "mean_wgpr_diff": 0.07950029238467082,
+  "mean_wgpr_diff_ci": [
+    0.0064974696860738935,
+    0.12021819790722649
+  ],
+  "mean_kappa_rf": 0.28208337654024096,
+  "mean_kappa_rf_ci": [
+    0.16228248926560954,
+    0.3661418744104989
+  ],
+  "mean_kappa_rf_p": 0.0004997501249375312,
+  "mean_kappa_base": 0.18923364502778856,
+  "mean_kappa_base_ci": [
+    0.09258808810857197,
+    0.28670015887050015
+  ],
+  "mean_kappa_diff": 0.0928497315124524,
+  "mean_kappa_diff_ci": [
+    0.0434364620922856,
+    0.11650024037531913
+  ],
+  "mean_bss_rf": 0.15995319094016608,
+  "mean_bss_base": 0.12415803536128182,
+  "n_test_groups": 16,
+  "n_boot": 2000,
+  "n_perm": 2000,
+  "seed": 0
+}

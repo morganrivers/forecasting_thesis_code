@@ -1,0 +1,51 @@
+{
+  "labels": "/home/user/forecasting_thesis_code/data/outcome_tags/applied_tags.jsonl",
+  "preds": "/home/user/forecasting_thesis_code/data/outcome_tags/tag_predictions_nolimits_test.csv",
+  "threshold": 0.5,
+  "tags": [
+    "tag_project_restructured",
+    "tag_funds_cancelled_or_unutilized",
+    "tag_closing_date_extended",
+    "tag_funds_reallocated",
+    "tag_high_beneficiary_satisfaction_or_reach_success"
+  ],
+  "selected_by": "top 5 RF+ET within group pairwise ranking",
+  "mean_wgpr_rf": 0.7722382705313093,
+  "mean_wgpr_rf_ci": [
+    0.6445267355211887,
+    0.8547806206098547
+  ],
+  "mean_wgpr_rf_p": 0.0004997501249375312,
+  "mean_wgpr_base": 0.7198122835880072,
+  "mean_wgpr_base_ci": [
+    0.5777432413439915,
+    0.7974286938746163
+  ],
+  "mean_wgpr_diff": 0.05242598694330214,
+  "mean_wgpr_diff_ci": [
+    0.026754005755465562,
+    0.11025626470989046
+  ],
+  "mean_kappa_rf": 0.2872966563932676,
+  "mean_kappa_rf_ci": [
+    0.1506693188939418,
+    0.4029324438616763
+  ],
+  "mean_kappa_rf_p": 0.0004997501249375312,
+  "mean_kappa_base": 0.21139331076754794,
+  "mean_kappa_base_ci": [
+    0.10726147427410751,
+    0.3193389991027809
+  ],
+  "mean_kappa_diff": 0.07590334562571968,
+  "mean_kappa_diff_ci": [
+    0.01268469604623999,
+    0.12142013853502127
+  ],
+  "mean_bss_rf": 0.2131411891148108,
+  "mean_bss_base": 0.16110401702554206,
+  "n_test_groups": 16,
+  "n_boot": 2000,
+  "n_perm": 2000,
+  "seed": 0
+}
